@@ -13,6 +13,9 @@ export async function startAttemptAction(_: State, fd: FormData): Promise<Action
   return attempt(() => {
     const category = str(fd, "category");
     const difficulty = str(fd, "difficulty");
+    // The start form offers "adaptive" as its own choice; it is practice with the adaptive flag.
+    const choice = str(fd, "modeChoice");
+    if (choice) fd.set("mode", choice === "adaptive" ? "practice" : choice);
     const a = interview.startAttempt({
       mode: oneOf(fd, "mode", ASSESSMENT_MODES, "Mode"),
       category: category ? oneOf(fd, "category", QUESTION_CATEGORIES, "Category") : undefined,
@@ -21,7 +24,7 @@ export async function startAttemptAction(_: State, fd: FormData): Promise<Action
       timeLimitMin: num(fd, "timeLimitMin", "Time limit") ?? undefined,
       skillId: optionalId(fd, "skillId") ?? undefined,
       certificationId: optionalId(fd, "certificationId") ?? undefined,
-      adaptive: bool(fd, "adaptive"),
+      adaptive: choice === "adaptive" || bool(fd, "adaptive"),
     });
     return ok(undefined, { redirectTo: `/interview/session/${a.id}` });
   });
