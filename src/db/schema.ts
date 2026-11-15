@@ -785,6 +785,19 @@ export const activityLog = sqliteTable(
   (t) => [index("activity_at_idx").on(t.at), index("activity_skill_idx").on(t.skillId)],
 );
 
+/**
+ * One row per day on which the app was opened, recording the measured progress
+ * figures at that time. This is what the "progress over time" chart is drawn from.
+ */
+export const progressSnapshots = sqliteTable("progress_snapshots", {
+  date: text("date").primaryKey(), // YYYY-MM-DD
+  overall: integer("overall").notNull(),
+  skills: integer("skills").notNull(),
+  labs: integer("labs").notNull(),
+  projects: integer("projects").notNull(),
+  interview: integer("interview").notNull(),
+});
+
 /** Bookkeeping: applied seed version and similar. */
 export const meta = sqliteTable("meta", {
   key: text("key").primaryKey(),

@@ -98,7 +98,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
                     aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex h-8 items-center gap-2.5 rounded-md px-2 text-[13px] transition-colors",
-                      active ? "bg-surface-3 font-medium text-fg" : "text-fg-muted hover:bg-surface-2 hover:text-fg",
+                      active ? "bg-accent-soft font-medium text-fg" : "text-fg-muted hover:bg-surface-2 hover:text-fg",
                     )}
                   >
                     <Icon size={15} className={active ? "text-accent" : "text-fg-faint"} aria-hidden />

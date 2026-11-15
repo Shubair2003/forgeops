@@ -25,7 +25,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="md:flex">
             <Sidebar theme={theme} userName={profile.name} />
             <main className="min-w-0 flex-1">
-              <div className="mx-auto max-w-[1320px] px-4 py-5 md:px-7 md:py-6">{children}</div>
+              <div className="mx-auto max-w-[1360px] px-4 py-5 md:px-8 md:py-7">{children}</div>
             </main>
           </div>
         </ToastProvider>
