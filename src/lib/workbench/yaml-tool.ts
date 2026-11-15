@@ -29,7 +29,8 @@ export function checkYaml(text: string, opts: YamlOptions = {}): CheckResult & {
     output =
       opts.output === "json"
         ? JSON.stringify(docs.length === 1 ? docs[0].toJS() : docs.map((d) => d.toJS()), null, 2)
-        : docs.map((d) => d.toString({ indent, lineWidth: 0 })).join(docs.length > 1 ? "---\n" : "");
+        : // A document that began with "---" prints its own marker; strip it so the separator is not doubled.
+          docs.map((d) => d.toString({ indent, lineWidth: 0 }).replace(/^---\n/, "")).join(docs.length > 1 ? "---\n" : "");
   }
   // De-duplicate the tab finding, which the parser also reports.
   const seen = new Set<string>();

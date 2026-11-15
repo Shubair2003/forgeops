@@ -54,7 +54,8 @@ export function buildPriorities(s: Snapshot): Priority[] {
       title: `Prepare for ${i.stage} at ${i.company}`,
       reason: `Interview ${relativeDay(i.date.slice(0, 10), s.today)}. Review the job description gaps and run a mock interview.`,
       href: `/career/applications/${i.applicationId}`,
-      score: 100 - days * 4,
+      // 86 to 100: an interview this week always outranks routine follow-ups.
+      score: 100 - days * 2,
       minutes: 60,
     });
   }
@@ -81,7 +82,7 @@ export function buildPriorities(s: Snapshot): Priority[] {
       title: `${f.company}: ${f.nextStep || "follow up"}`,
       reason: overdue > 0 ? `Was due ${overdue} ${overdue === 1 ? "day" : "days"} ago (${f.role}).` : `Due today (${f.role}).`,
       href: `/career/applications/${f.id}`,
-      score: 88 + Math.min(overdue, 5),
+      score: 80 + Math.min(overdue, 5),
       minutes: 15,
     });
   }
