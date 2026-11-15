@@ -50,3 +50,19 @@ export async function reseedAction(): Promise<ActionResult> {
     return ok("Starter content refreshed. Your progress, notes and attempts were not changed.");
   });
 }
+
+export async function updateAiSettingsAction(_: State, fd: FormData): Promise<ActionResult> {
+  return attempt(async () => {
+    const { updateAiSettings } = await import("@/server/ai/service");
+    const status = updateAiSettings({
+      enabled: fd.get("enabled") === "on",
+      provider: str(fd, "provider") as "anthropic",
+      model: str(fd, "model"),
+      baseUrl: str(fd, "baseUrl"),
+      apiKey: str(fd, "apiKey") || undefined,
+      clearKey: fd.get("clearKey") === "on",
+    });
+    if (!status.enabled) return ok("AI assistant is off. Nothing is sent to any provider.");
+    return ok(status.problem ? `Saved, but the assistant is not ready: ${status.problem}` : `AI assistant is on (${status.providerLabel}).`);
+  });
+}

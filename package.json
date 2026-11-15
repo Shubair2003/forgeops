@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:sandbox": "FORGEOPS_DATA_DIR=.e2e/sandbox next dev -p 3100",
+    "dev": "next dev -H 127.0.0.1",
+    "dev:sandbox": "FORGEOPS_DATA_DIR=.e2e/sandbox next dev -H 127.0.0.1 -p 3100",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -20,6 +20,7 @@
     "import:tracker": "tsx scripts/import-tracker.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
     "better-sqlite3": "^13.2.0",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
