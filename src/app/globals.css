@@ -117,6 +117,15 @@ body {
   border-radius: 4px;
 }
 
+/*
+ * Grid children default to min-width: auto, which lets one long unbroken line
+ * widen its column past the viewport. Allow them to shrink so text wraps or
+ * truncates instead of making the page scroll sideways.
+ */
+main :where(.grid) > * {
+  min-width: 0;
+}
+
 /* Thin, unobtrusive scrollbars */
 * {
   scrollbar-width: thin;

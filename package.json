@@ -17,7 +17,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:backup": "tsx scripts/backup.ts",
     "db:restore": "tsx scripts/restore.ts",
-    "import:tracker": "tsx scripts/import-tracker.ts"
+    "import:tracker": "tsx scripts/import-tracker.ts",
+    "verify:restart": "node scripts/verify-restart.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.8.0",

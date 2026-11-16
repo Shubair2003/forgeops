@@ -1,0 +1,14 @@
+# NOTE: not run during development. See docs/DEPLOYMENT.md.
+services:
+  forgeops:
+    build: .
+    image: forgeops:local
+    restart: unless-stopped
+    ports:
+      # Localhost only: ForgeOps has no login.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - forgeops-data:/app/data
+
+volumes:
+  forgeops-data:

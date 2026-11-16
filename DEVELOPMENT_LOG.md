@@ -32,3 +32,101 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 
 **Known gaps at this point**
 - Only the shell renders; module pages follow in later phases.
+
+## Phase 3: Command Centre and Learning Engine (15–16 Nov 2026)
+
+**Done**
+- Service layer for every module (`src/server/services`), each function taking an optional `db` so tests can run against a temporary database.
+- Learning: roadmap view, skill pages, competency gate, criteria, notes, resources, assignments, prerequisites with cycle detection, revision schedule, custom skills and areas.
+- Certifications: domain-to-skill mapping, weighted coverage, practice assessments.
+- Command Centre: four measured progress figures, daily progress snapshots, deterministic priority engine, daily plan, weekly objectives, deadlines, analytics, activity feed.
+- Design system reworked from a user-supplied reference: navy surfaces, score tiles, icon tabs, trend card, activity feed. No emoji icons, no invented numbers.
+
+**Decisions**
+| Decision | Reason |
+|---|---|
+| Competence is gated by criteria, quiz and lab | The brief required that finishing a course must not mark a skill competent |
+| Prerequisites warn but do not block competence | They guide what to start next; blocking would punish people who already have the experience |
+| Progress is four counts averaged, each explained on hover | The brief ruled out arbitrary percentages |
+| One `progress_snapshots` row per day | Gives the trend chart real history without estimating the past |
+| Chart colours taken from a validated palette | Checked for colour-blind separation on both themes |
+
+## Phase 4: Lab Engine and Project Factory (16 Nov 2026)
+
+**Done**
+- 29 labs across Linux, networking, Git, Docker, Terraform, Azure, Kubernetes, CI/CD and monitoring, each with steps, commands, expected results, validation checks and troubleshooting.
+- Attempts with step and check tracking, working notes, evidence (links, notes, files), reflection, self-rating.
+- Completing a lab updates skill practice history, promotes the skill to practising, adds evidence to linked project milestones and recalculates weak areas.
+- 3 flagship and 5 suggested projects with requirements, milestones, dependent tasks, testing, security, documentation and rubric checklists.
+- Quality score from verified rows only, README and architecture document generation.
+
+**Decisions**
+| Decision | Reason |
+|---|---|
+| The app never runs lab commands | The brief forbids destructive automation and unapproved cloud spend |
+| Labs with a cost note need a ticked acknowledgement | Explicit approval before anything billable |
+| Rows that need evidence earn nothing until evidence exists | A score built on unverified ticks would be a subjective claim |
+
+## Phase 5: Interview Engine and Career Tracker (16 Nov 2026)
+
+**Done**
+- 125 questions in 14 categories with model answers and rubrics. Practice, adaptive, due-review, timed, mock, skill-quiz and certification modes.
+- Session runner with shuffled options, self-marking against the rubric, a countdown and resume after leaving.
+- Spaced repetition (1, 2, 7, 14, 30, 60 days), readiness by category, weak-area tracking.
+- Applications, companies, job descriptions, skill extraction, evidence-based gap analysis, interview stages, resume versions, bullet bank, goals, compensation with an in-hand estimator, CSV import and export.
+
+**Decisions**
+| Decision | Reason |
+|---|---|
+| The spaced-repetition intervals match the user's existing quiz log | Familiar schedule, no relearning |
+| Skill extraction uses a fixed dictionary | Works offline and without AI; results are explainable |
+| Bullets come only from verified requirements, with `[placeholders]` for numbers | Nothing is fabricated; the user supplies measurements |
+
+## Phase 6: DevOps Workbench (16 Nov 2026)
+
+**Done**
+- YAML validator and formatter (real parser), Dockerfile, Compose, Kubernetes and Terraform checkers (static analysis), GitHub Actions and Azure DevOps generators, CIDR calculator, Linux and Bash references.
+- Optional real tools (`docker compose config`, `terraform fmt`, `hadolint`) run with fixed arguments on a temporary file when installed. Every result is labelled real tool or static analysis.
+
+**Defects found and fixed**
+- Terraform checker read block labels from text with string contents stripped, producing a false “declared more than once”. Now reads the original line.
+- Added a rule for a secret-looking variable with a literal default.
+
+## Phase 7: AI assistant (16 Nov 2026)
+
+**Done**
+- Provider interface with Anthropic (official SDK), OpenAI-compatible and Ollama implementations.
+- Eight tasks grounded in platform data, with a preview of exactly what is sent. Name, employer and pay are never included.
+- Key encrypted with AES-256-GCM, never returned to the browser, never exported. Off by default.
+
+**Not verified**
+- No call was made to a real provider. The request and response handling is tested against local stand-in servers only.
+
+## Phase 8: Testing and fixes (16 Nov 2026)
+
+**Done**
+- 147 Vitest tests (66 unit, 12 database, 52 integration, 17 API), 32 Playwright end-to-end tests, and a 6-step restart persistence check. All passing. Details and the list of what is not tested are in `docs/TESTING.md`.
+- The end-to-end suite runs against a production build with its own empty database and drives the installed Chrome.
+
+**Defects found and fixed**
+- No success feedback when an action removed its own form (completing a lab, starting an attempt, deleting a row).
+- Sideways scrolling at phone width on the Command Centre and Settings.
+- Missing favicon producing a console 404 on every page.
+- Multi-document YAML reformatting added an empty document.
+- Follow-ups outranked interview preparation.
+- Application page offered to save a bullet that was already saved.
+
+**Environment problem**
+- Free disk space fell to about 450 MB mid-run because the development cache (`.next/dev`) had grown to 656 MB, and tests began failing with “unable to open database file”. Cleared the cache and the npx cache entries this session had created; space recovered to 3.2 GB. The user's global npm cache (3.1 GB) was left alone.
+
+## Phase 9: Documentation and handover (16 Nov 2026)
+
+**Done**
+- README, architecture, database, backup, testing, deployment, troubleshooting and roadmap documents; `.env.example`; `TODO.md`.
+- Scripts: `db:backup`, `db:restore`, `db:seed`, `import:tracker`, `verify:restart`.
+- Dockerfile and compose file, written but not built.
+- The existing `applications/tracker.csv` imported into the real database: 124 rows read, 123 applications created, one merged with an earlier row for the same job link, 100 companies. The CSV was not modified.
+- Production server checked against the real database: all key pages returned 200.
+
+**Outstanding**
+- See `TODO.md`. The two that matter most: the Docker image is unbuilt, and no AI provider has been called for real.

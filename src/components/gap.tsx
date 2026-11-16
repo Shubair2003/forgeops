@@ -48,7 +48,7 @@ export function GapTable({ gap }: { gap: GapView }) {
           </thead>
           <tbody>
             {gap.rows.map((r) => (
-              <tr key={r.key} data-level={r.level}>
+              <tr key={r.key} data-level={r.level} data-skill={r.key}>
                 <td className="whitespace-nowrap">
                   <span className="font-medium text-fg">{r.label}</span>
                   <span className="ml-2 text-[11.5px] text-fg-faint">

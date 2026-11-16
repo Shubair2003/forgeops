@@ -6,7 +6,7 @@ import { Badge, Button, Textarea } from "@/components/ui/primitives";
 import { saveBulletAction } from "@/server/actions/career";
 
 /** Resume bullets backed by verified project requirements. */
-export function BulletSuggestions({ bullets, empty }: { bullets: BulletView[]; empty?: string }) {
+export function BulletSuggestions({ bullets, empty, savedIds }: { bullets: BulletView[]; empty?: string; /** Requirement ids already in the bullet bank. */ savedIds?: Set<number> }) {
   if (!bullets.length) {
     return (
       <p className="text-[13px] text-fg-muted">
@@ -40,9 +40,13 @@ export function BulletSuggestions({ bullets, empty }: { bullets: BulletView[]; e
               {b.needsNumbers ? <Badge tone="warn">Replace [placeholders] with numbers you measured</Badge> : null}
               <span className="ml-auto flex gap-2">
                 <CopyButton text={b.text} />
-                <Button type="submit" size="sm">
-                  Save to bank
-                </Button>
+                {savedIds?.has(b.requirementId) ? (
+                  <Badge tone="ok">In your bank</Badge>
+                ) : (
+                  <Button type="submit" size="sm">
+                    Save to bank
+                  </Button>
+                )}
               </span>
             </div>
           </ActionForm>

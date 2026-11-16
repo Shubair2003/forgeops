@@ -55,7 +55,7 @@ export function CardHeader({ title, description, actions, className, figure, fig
     <div className={cn("flex flex-wrap items-start justify-between gap-3 px-5 pt-4 pb-3", className)}>
       <div className="min-w-0">
         <h2 className="text-[15px] font-semibold text-fg">{title}</h2>
-        {description ? <p className="mt-0.5 text-[12.5px] text-fg-muted">{description}</p> : null}
+        {description ? <p className="mt-0.5 text-[12.5px] text-fg-muted [overflow-wrap:anywhere]">{description}</p> : null}
       </div>
       {figure != null ? (
         <div className="text-right">

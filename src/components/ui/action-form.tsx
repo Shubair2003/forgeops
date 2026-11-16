@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useRef, useTransition, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import type { ActionResult, FormAction } from "@/lib/action";
+import { useRef, useState, useTransition, type ComponentProps, type FormEvent, type ReactNode } from "react";
+import type { FormAction } from "@/lib/action";
 import { buttonClass } from "./primitives";
 import { useToast } from "./toast";
 
@@ -10,6 +10,10 @@ import { useToast } from "./toast";
  * Form wired to a server action. Shows the action's real result: a toast on
  * success, and the error both inline and as a toast on failure. Field values
  * are kept when the action fails so nothing has to be retyped.
+ *
+ * The result is handled where the action is awaited, not in an effect, so the
+ * message still appears when success removes this form from the page (for
+ * example completing a lab, or deleting the row the button sits in).
  */
 export function ActionForm({
   action,
@@ -28,44 +32,46 @@ export function ActionForm({
   /** Ask before submitting (used for destructive actions). */
   confirm?: string;
 } & Omit<ComponentProps<"form">, "action" | "onSubmit">) {
-  const [state, dispatch] = useActionState<ActionResult | null, FormData>(action, null);
+  const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const ref = useRef<HTMLFormElement>(null);
   const toast = useToast();
   const router = useRouter();
-  const handled = useRef<ActionResult | null>(null);
-
-  useEffect(() => {
-    if (!state || handled.current === state) return;
-    handled.current = state;
-    if (state.ok) {
-      const message = state.message ?? successMessage;
-      if (message) toast.success(message);
-      if (resetOnSuccess) ref.current?.reset();
-      if (state.redirectTo) router.push(state.redirectTo);
-    } else {
-      toast.error(state.error);
-    }
-  }, [state, toast, router, resetOnSuccess, successMessage]);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending) return;
     if (confirm && !window.confirm(confirm)) return;
     const data = new FormData(e.currentTarget);
     // Include the clicked submit button's name/value, as a native submit would.
     const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     if (submitter?.name) data.set(submitter.name, submitter.value);
-    startTransition(() => dispatch(data));
+    startTransition(async () => {
+      let result;
+      try {
+        result = await action(null, data);
+      } catch {
+        result = { ok: false as const, error: "The request did not reach the server. Check that ForgeOps is still running and try again." };
+      }
+      if (result.ok) {
+        setError(null);
+        const message = result.message ?? successMessage;
+        if (message) toast.success(message);
+        if (resetOnSuccess) ref.current?.reset();
+        if (result.redirectTo) router.push(result.redirectTo);
+      } else {
+        setError(result.error);
+        toast.error(result.error);
+      }
+    });
   }
 
   return (
     <form ref={ref} onSubmit={onSubmit} className={className} data-pending={pending || undefined} aria-busy={pending} {...rest}>
-      <fieldset disabled={pending} className="contents">
-        {children}
-      </fieldset>
-      {state && !state.ok ? (
+      {children}
+      {error ? (
         <p role="alert" className="mt-2 text-[12px] text-danger">
-          {state.error}
+          {error}
         </p>
       ) : null}
     </form>

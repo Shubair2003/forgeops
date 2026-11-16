@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/dates";
 import { APPLICATION_STATUS_LABEL, APPLICATION_STATUS_TONE } from "@/lib/labels";
 import { titleCase } from "@/lib/utils";
 import { addStageAction, deleteApplicationAction, deleteStageAction, saveJobDescriptionAction, updateApplicationAction, updateStageAction } from "@/server/actions/career";
-import { analyseGap, getApplication, listResumeVersions, suggestBullets } from "@/server/services/career";
+import { analyseGap, getApplication, listBullets, listResumeVersions, suggestBullets } from "@/server/services/career";
 
 export const metadata = { title: "Application" };
 
@@ -50,7 +50,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
             <Card>
               <CardHeader title="Tailored resume bullets" description="From verified project work, most relevant to this job first" />
               <CardBody>
-                <BulletSuggestions bullets={bullets} />
+                <BulletSuggestions bullets={bullets} savedIds={new Set(listBullets().map((b) => b.sourceId).filter((id): id is number => id != null))} />
               </CardBody>
             </Card>
           ) : null}

@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ForgeOps
 
-## Getting Started
+A personal DevOps career operating system. One local app for the whole path from "learning Azure" to "offer in hand": a roadmap with measurable skills, hands-on labs, portfolio projects, interview practice, a job application tracker and a set of everyday DevOps utilities.
 
-First, run the development server:
+Everything runs on your own machine against a single SQLite file. No account, no cloud service and no AI subscription is needed.
+
+## What makes it different from a checklist
+
+ForgeOps only counts what can be checked.
+
+- A skill becomes **competent** when its completion criteria are ticked, its quiz is passed and a linked lab is completed. Finishing a course or reading a resource never changes a skill's status.
+- A lab is **complete** when every validation check is ticked and a reflection is written.
+- A project's **quality score** counts checklist rows that are verified. A row that needs evidence earns nothing until evidence is attached.
+- **Interview readiness** is the number of questions answered correctly the last time they were asked.
+- Job-description **gap analysis** compares the advert with competent skills, completed labs and verified project requirements, not with what a profile claims.
+- Resume **bullets** are offered only for verified project work, and numbers are never invented.
+
+## Modules
+
+| Module | What it does |
+|---|---|
+| Command Centre | Measured progress, ranked daily priorities with reasons, daily plan, weekly objectives, deadlines, trends |
+| Learning | Azure-first roadmap of 15 areas and 70 skills with prerequisites, criteria, notes, resources, assignments and revision schedules |
+| Certifications | AZ-900, AZ-104 and AZ-400 with exam domains mapped to roadmap skills |
+| Labs | 29 step-by-step labs with validation checklists, troubleshooting, cost warnings, evidence and reflection |
+| Projects | 3 flagship and 5 suggested portfolio projects with milestones, dependent tasks, checklists, evidence and README generation |
+| Interview | 125 questions with model answers and rubrics, practice, timed and mock sessions, spaced repetition, weak-area tracking |
+| Career | Applications, companies, job descriptions, gap analysis, interview stages, resume versions, compensation, goals |
+| Workbench | YAML, Dockerfile, Compose, Kubernetes and Terraform checkers, pipeline generators, CIDR calculator, command references |
+| Assistant | Optional AI help (Anthropic, any OpenAI-compatible API, or local Ollama). Off by default |
+
+## Quick start
+
+Requirements: Node.js 22.12 or newer and npm. Nothing else.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://127.0.0.1:3000. The first start creates `data/forgeops.db`, applies the migrations and loads the starter content.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For everyday use, a production build starts faster and uses less memory:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+```bash
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+To use a different port, set `PORT`, for example `PORT=4000 npm start`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The server listens on 127.0.0.1 only. ForgeOps has no login, so it is not reachable from other machines unless you change that deliberately (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Personal details
 
-## Deploy on Vercel
+The starter profile contains only what is common to the roadmap. To pre-fill your own details on first start, create `data/profile.local.json` before starting the app:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "name": "Your Name",
+  "employer": "Your employer",
+  "location": "Chennai",
+  "careerStart": "2024-06-01",
+  "noticePeriodDays": 60,
+  "weeklyStudyHours": 10,
+  "currentCtcLpa": 4,
+  "targetCtcLpa": 10,
+  "targetDate": "2027-02-28"
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The `data` directory is ignored by git, so nothing personal enters the repository. You can also edit everything later under Settings.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Development server with hot reload |
+| `npm run build` then `npm start` | Production build and server |
+| `npm test` | Unit, database, integration and API tests |
+| `npm run test:e2e` | End-to-end browser tests (builds first, uses installed Chrome) |
+| `npm run typecheck` | TypeScript check |
+| `npm run db:backup` | Write a snapshot to `data/backups` |
+| `npm run db:restore -- <file>` | Restore a snapshot |
+| `npm run db:seed` | Re-apply starter content without touching your progress |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run import:tracker -- <csv>` | Import applications from a CSV file |
+| `npm run verify:restart` | Prove data survives a server restart |
+
+## Your data
+
+- Database: `data/forgeops.db`
+- Uploaded evidence: `data/uploads/`
+- Backups: `data/backups/`
+- Encryption key for a stored AI key: `data/secret.key`
+
+Copy the whole `data` directory to back everything up. Settings also offers a JSON export, a database download and one-click backup and restore. See [docs/BACKUP.md](docs/BACKUP.md).
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, data flow, the rules each module enforces, how to extend |
+| [docs/DATABASE.md](docs/DATABASE.md) | Schema, relationships, migrations |
+| [docs/BACKUP.md](docs/BACKUP.md) | Backup, restore, export, import, moving to another machine |
+| [docs/TESTING.md](docs/TESTING.md) | Test suites, how to run them, latest results |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running permanently, Docker, security notes |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems and fixes |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Known limitations and future work |
+| [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | What was built in each phase and why |
+| [TODO.md](TODO.md) | Outstanding tasks by priority |
+
+## Honest limits
+
+- The Dockerfile and Kubernetes checkers and the Terraform helper are static analysis written for this app. They are labelled as such in the interface and do not replace hadolint, `kubectl --dry-run=server`, `terraform validate` or a security scanner. When `docker compose`, `terraform` or `hadolint` is installed, the app uses the real tool as well and says so.
+- Labs never run commands for you and never create cloud resources. Labs that cost money say so and require a confirmation before an attempt can start.
+- The AI providers are tested against local stand-in servers. They have not been run against the real provider services from the machine this was built on.
+- The Docker image has not been built or run: the Docker daemon was not available during development.
+- Certification domain weights were entered from the Microsoft study guides and should be checked against the current guide before booking an exam.
+- The in-hand pay estimator uses FY 2025-26 new-regime tax slabs and is an estimate, not tax advice.
+
+## Licence
+
+Private project. Add a licence before publishing.
