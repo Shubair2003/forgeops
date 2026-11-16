@@ -33,7 +33,7 @@ describe("utils", () => {
   it("slugifies, splits lines and formats pay", () => {
     expect(slugify("  Azure CNI: Overlay & more! ")).toBe("azure-cni-overlay-more");
     expect(lines(" a \n\n b\r\n")).toEqual(["a", "b"]);
-    expect(formatLpa(3.95)).toBe("₹3.95 LPA");
+    expect(formatLpa(4.5)).toBe("₹4.5 LPA");
     expect(formatLpa(100)).toBe("₹1 Cr");
     expect(formatLpa(null)).toBe("—");
   });

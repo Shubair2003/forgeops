@@ -49,7 +49,7 @@ export function isHttpUrl(s: string): boolean {
   }
 }
 
-/** LPA formatted the Indian way: 3.95 -> "₹3.95 LPA", 100 -> "₹1 Cr". */
+/** LPA formatted the Indian way: 4.5 -> "₹4.5 LPA", 100 -> "₹1 Cr". */
 export function formatLpa(lpa: number | null | undefined): string {
   if (lpa == null || Number.isNaN(lpa)) return "—";
   if (lpa >= 100) return `₹${+(lpa / 100).toFixed(2)} Cr`;

@@ -262,8 +262,8 @@ describe("career tracker", () => {
     expect(db.select().from(s.jobDescriptions).where(eq(s.jobDescriptions.applicationId, a.id)).all()).toHaveLength(1);
 
     expect(() => career.addCompensationRecord({ kind: "current", effectiveDate: today(), label: "", fixedLpa: 0, variableLpa: 0, notes: "" }, db)).toThrow(/positive/);
-    career.addCompensationRecord({ kind: "current", effectiveDate: today(), label: "Now", fixedLpa: 3.95, variableLpa: 0, notes: "" }, db);
-    expect(career.compensationOverview(db)).toMatchObject({ current: { fixedLpa: 3.95 }, target: { fixedLpa: 10 } });
+    career.addCompensationRecord({ kind: "current", effectiveDate: today(), label: "Now", fixedLpa: 4.5, variableLpa: 0, notes: "" }, db);
+    expect(career.compensationOverview(db)).toMatchObject({ current: { fixedLpa: 4.5 }, target: { fixedLpa: 10 } });
 
     const goal = career.addGoal({ kind: "milestone", area: "certification", title: "Pass CKA", notes: "", targetDate: addDays(today(), 60) }, db);
     career.updateGoal(goal.id, { status: "achieved", targetDate: null, achievedDate: null, notes: "" }, db);
