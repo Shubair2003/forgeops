@@ -22,7 +22,13 @@ PORT=4000 npm start
 
 After pulling an update: `npm install`, `npm run build`, `npm start`. Database migrations are applied automatically at start-up.
 
-### Starting it automatically on macOS
+### A double-click launcher on macOS
+
+`npm run app:mac` creates `ForgeOps.app`, which starts the production server in the background when needed and opens ForgeOps in the browser. See the README for details. It is the simplest way to run ForgeOps day to day, and it was tested both when the server is already running and from a cold start.
+
+### Starting it automatically at login on macOS
+
+The launcher above starts ForgeOps when you open it. To have it running from the moment you log in instead, use a LaunchAgent.
 
 Create `~/Library/LaunchAgents/local.forgeops.plist`, replacing both paths (find Node's with `which node`):
 

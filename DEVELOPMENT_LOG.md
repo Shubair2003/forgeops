@@ -130,3 +130,14 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 
 **Outstanding**
 - See `TODO.md`. The two that matter most: the Docker image is unbuilt, and no AI provider has been called for real.
+
+## Follow-up: macOS launcher (19–20 Nov 2026)
+
+**Done**
+- `ForgeOps.app`, a double-click launcher modelled on the existing Job Hunt HQ app: starts the production server in the background if it is not already running, waits for `/api/health`, then opens the browser. It checks that the process on the port really is ForgeOps, and shows a clear message if Node.js, the build or the folder is missing.
+- Source in `scripts/macos` (launcher script, icon SVG, icon build script, app creation script) and `npm run app:mac` to create the app anywhere.
+
+**Verified**
+- Already-running case: opens the browser without starting a second server.
+- Cold start with the minimal environment Finder gives an app: the server came up and served the real data in about 11 seconds.
+- Opening the app through macOS (`open ForgeOps.app`) completed without errors.

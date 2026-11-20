@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Source for AppIcon.icns. Rebuild with scripts/macos/build-icon.sh if you change it. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16203a"/><stop offset="1" stop-color="#0a0e1a"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#2a3552" stroke-width="3"/>
+  <g transform="translate(222,222) scale(18.125)">
+    <rect width="32" height="32" rx="7" fill="#f4813f"/>
+    <path d="M11 8h11v4h-6.5v3.5H21v4h-5.5V25H11z" fill="#170a02"/>
+  </g>
+</svg>

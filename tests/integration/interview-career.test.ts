@@ -184,7 +184,7 @@ describe("career tracker", () => {
     const csv = `date_added,date_applied,company,role,location,salary_listed,fit,tier,source,url,status,next_step,notes
 2026-11-09,2026-11-09,PMS Consulting,DevOps Engineer,Bengaluru,10-16 LPA,4,C,naukri,https://example.com/job/1,applied,,"Docker, Terraform, K8s"
 2026-11-09,,HMG Technology,Senior DevOps Engineer,Remote,8-18 LPA,5,C,linkedin,https://example.com/job/2,manual,Apply on site,
-2026-11-10,2026-11-10,No Link Ltd,Cloud Engineer,Chennai,,3,B,hirist,,shortlisted,,
+2026-11-10,2026-11-10,No Link Ltd,Cloud Engineer,Pune,,3,B,hirist,,shortlisted,,
 2026-11-10,2026-11-10,,Missing Company,,,,,,,applied,,
 2026-11-10,bad-date,Bad Date Co,Role,,,,,,,applied,,
 2026-11-10,2026-11-10,Odd Status Co,Role,,,,,,,pondering,,`;
@@ -199,7 +199,7 @@ describe("career tracker", () => {
     expect(career.importApplicationsCsv(csv, db)).toMatchObject({ created: 0, updated: 0, unchanged: 3 });
 
     career.updateApplication(imported.id, { company: imported.company, role: imported.role, status: "applied", url: imported.url, notes: "My own note", fit: 4, tier: "C", source: "naukri", location: "Bengaluru", salaryListed: "10-16 LPA", dateApplied: "2026-11-09" }, db);
-    const changed = csv.replace("https://example.com/job/1,applied", "https://example.com/job/1,rejected").replace("No Link Ltd,Cloud Engineer,Chennai,,3,B,hirist,,shortlisted", "No Link Ltd,Cloud Engineer,Chennai,,3,B,hirist,,interview");
+    const changed = csv.replace("https://example.com/job/1,applied", "https://example.com/job/1,rejected").replace("No Link Ltd,Cloud Engineer,Pune,,3,B,hirist,,shortlisted", "No Link Ltd,Cloud Engineer,Pune,,3,B,hirist,,interview");
     expect(career.importApplicationsCsv(changed, db)).toMatchObject({ created: 0, updated: 2, unchanged: 1 });
     const after = career.listApplications({ q: "PMS" }, db)[0];
     expect(after.status).toBe("rejected");

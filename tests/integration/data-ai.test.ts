@@ -157,7 +157,7 @@ describe("AI assistant layer", () => {
 
   it("builds context from platform data and leaves out name, employer and pay", () => {
     const { id: _i, updatedAt: _u, ...p } = getProfile(db);
-    updateProfile({ ...p, name: "Private Person", employer: "Secret Employer Ltd", location: "Chennai" }, db);
+    updateProfile({ ...p, name: "Private Person", employer: "Secret Employer Ltd", location: "Pune" }, db);
     const context = buildContext(["profile", "skills", "weak", "projects", "priorities", "certifications", "applications"], db);
     expect(context).toContain("Target role: DevOps / Cloud Engineer");
     expect(context).toContain("Git fundamentals [Learning");

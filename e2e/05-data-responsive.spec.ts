@@ -26,7 +26,7 @@ test.describe("planner, settings and data", () => {
     await page.goto("/settings");
     const form = page.locator("#profile form");
     await form.getByLabel("Name").fill("Test Engineer");
-    await form.getByLabel("Location").fill("Chennai");
+    await form.getByLabel("Location").fill("Pune");
     await form.getByLabel("Study hours per week").fill("12");
     await form.getByRole("button", { name: "Save profile" }).click();
     await expect(successToast(page)).toContainText("Profile saved");

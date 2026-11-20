@@ -26,7 +26,6 @@ Priorities: **P1** should be done before relying on the feature · **P2** worth 
 - [ ] **P2** Decide which system is the master copy for job applications: `applications/tracker.csv` or ForgeOps. The CSV was imported once; ForgeOps does not write back to it.
 - [ ] **P2** Add ESLint. It was left out to save disk space on the build machine; `npm run typecheck` is the only static check.
 - [ ] **P3** Choose a licence before publishing the repository.
-- [ ] **P3** Push to a private GitHub repository (the repository is local only).
 
 ## Done
 - [x] Repository, 38-table schema, migrations applied at start-up, starter content
@@ -43,3 +42,4 @@ Priorities: **P1** should be done before relying on the feature · **P2** worth 
 - [x] Unit, database, integration, API and end-to-end tests
 - [x] Documentation
 - [x] Existing application tracker imported (124 rows)
+- [x] Double-click launcher for macOS (`npm run app:mac`)
