@@ -33,6 +33,13 @@ Another process holds a write lock for longer than five seconds, usually a secon
 **“Profile row is missing. Run `npm run db:seed`.”**
 The database exists but was never seeded (for example a restored file from elsewhere). Run `npm run db:seed`.
 
+**ForgeOps.app does nothing, or says it needs access to your Documents folder**
+macOS protects the Documents folder. An app opened from Finder needs its own permission, even when Terminal already has it, and without it the server cannot start. Open System Settings, then Privacy & Security, then Files and Folders, find ForgeOps and switch on Documents Folder. Open ForgeOps again.
+
+- If ForgeOps is not in that list, add it under Privacy & Security, then Full Disk Access, using the + button.
+- Recreating the app with `npm run app:mac` keeps the same signed identity, so the permission should survive it. If it stops working after recreating the app, check the setting again.
+- The launcher writes what it did to `~/Library/Logs/ForgeOps/launcher.log`, which is outside Documents and readable even when access is blocked.
+
 ## Pages
 
 **A page shows “Something went wrong on this page”**

@@ -141,3 +141,14 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 - Already-running case: opens the browser without starting a second server.
 - Cold start with the minimal environment Finder gives an app: the server came up and served the real data in about 11 seconds.
 - Opening the app through macOS (`open ForgeOps.app`) completed without errors.
+
+## Fix: launcher failed from a cold start (23 Nov 2026)
+
+**Cause.** Opened from Finder, the launcher runs as its own app, and macOS privacy protection blocked it from the Documents folder, so the server log could not be opened and the server never started ("Operation not permitted"). The earlier tests missed it: the run through `open` hit a server already started from Terminal, which has Documents access, and the cold-start test ran the script directly, not as an app. Regenerating the app on 20 Nov with a new bundle identifier, unsigned, also discarded any permission granted before.
+
+**Fix.**
+- `create-app.sh` now signs the app ad hoc with a fixed identifier (`local.forgeops.launcher`), so macOS can remember a permission across regenerations. Finder and iCloud attributes are cleared first because they block signing.
+- The launcher checks it can really read and write in the repository before starting, and if not, explains how to grant access and offers to open System Settings, instead of quitting silently.
+- The launcher logs each step to `~/Library/Logs/ForgeOps/launcher.log`, outside Documents.
+
+**Lesson.** Test a launcher the way a user starts it: from cold, through Finder or `open`, with nothing already running.

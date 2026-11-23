@@ -35,6 +35,12 @@ PLIST
 sed "s|__FORGEOPS_DIR__|$REPO|" "$HERE/launch.sh" > "$APP/Contents/MacOS/launch"
 chmod +x "$APP/Contents/MacOS/launch"
 cp "$HERE/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
+# Sign the app (ad hoc, no developer account needed). This gives it a stable identity, so macOS can ask
+# once for permission to use the Documents folder and remember the answer. Unsigned, the request is
+# denied without a prompt and the server cannot start.
+# Hidden Finder and iCloud attributes block signing, so clear them first.
+/usr/bin/xattr -cr "$APP"
+/usr/bin/codesign --force --sign - --identifier local.forgeops.launcher "$APP"
 touch "$APP" # make Finder pick up the icon
 echo "Created $APP"
 echo "Double-click it to start ForgeOps and open it in your browser. Drag it to the Dock to keep it handy."
