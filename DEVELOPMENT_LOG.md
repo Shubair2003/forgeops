@@ -152,3 +152,5 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 - The launcher logs each step to `~/Library/Logs/ForgeOps/launcher.log`, outside Documents.
 
 **Lesson.** Test a launcher the way a user starts it: from cold, through Finder or `open`, with nothing already running.
+
+**Follow-up the same day.** Signing alone did not help: ForgeOps never appeared in Files and Folders. Watching the privacy daemon showed why: the request came from `/bin/bash` (`identifier=com.apple.bash`), because the bundle's main program was a shell script, and macOS never prompts for system binaries. `create-app.sh` now builds an AppleScript applet (a real program) that runs `launch.sh`. The request is then attributed to `local.forgeops.launcher`, macOS shows its prompt, and the answer is remembered. Verified with real `open` launches from cold: the first showed the prompt and started after Allow; the second started in 3 seconds with no prompt.

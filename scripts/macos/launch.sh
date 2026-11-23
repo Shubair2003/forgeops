@@ -1,5 +1,5 @@
 #!/bin/bash
-# ForgeOps launcher, installed as ForgeOps.app/Contents/MacOS/launch by create-app.sh.
+# ForgeOps launcher, installed as ForgeOps.app/Contents/Resources/launch.sh by create-app.sh and run by the app.
 # Starts the local server in the background (if it isn't already running) and opens ForgeOps
 # in your default browser. No Terminal window needed. The server keeps running after the tab
 # is closed; it stops when you log out or restart, or when you quit "node" in Activity Monitor.

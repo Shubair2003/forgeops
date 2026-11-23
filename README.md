@@ -65,12 +65,12 @@ npm run app:mac
 
 This puts `ForgeOps.app` in the folder above the repository. To put it somewhere else, pass the folder: `npm run app:mac -- ~/Applications`. Double-click it to start ForgeOps in the background (if it isn't already running) and open it in your browser. No Terminal window stays open. Drag it to the Dock to keep it one click away.
 
-- The first time, macOS may ask whether `node` can access your Documents folder. Click Allow.
+- The first time, macOS asks whether ForgeOps may access files in your Documents folder. Click Allow.
 - The server keeps running after you close the tab, and stops when you log out or restart. To stop it sooner, quit `node` in Activity Monitor.
 - If it cannot start, it shows a message saying why. Server output goes to `data/server.log`.
 - The app remembers where the repository is. If you move the repository, run `npm run app:mac` again.
 
-The launcher's source is in `scripts/macos`: `launch.sh` is the script the app runs, `icon.svg` is the icon, and `build-icon.sh` rebuilds `AppIcon.icns` from it.
+The launcher's source is in `scripts/macos`: `create-app.sh` builds a small AppleScript app that runs `launch.sh`, which does the work; `icon.svg` is the icon, and `build-icon.sh` rebuilds `AppIcon.icns` from it.
 
 The server listens on 127.0.0.1 only. ForgeOps has no login, so it is not reachable from other machines unless you change that deliberately (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
 

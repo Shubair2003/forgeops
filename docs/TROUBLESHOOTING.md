@@ -34,10 +34,10 @@ Another process holds a write lock for longer than five seconds, usually a secon
 The database exists but was never seeded (for example a restored file from elsewhere). Run `npm run db:seed`.
 
 **ForgeOps.app does nothing, or says it needs access to your Documents folder**
-macOS protects the Documents folder. An app opened from Finder needs its own permission, even when Terminal already has it, and without it the server cannot start. Open System Settings, then Privacy & Security, then Files and Folders, find ForgeOps and switch on Documents Folder. Open ForgeOps again.
+macOS protects the Documents folder. The first time you open ForgeOps, macOS asks whether ForgeOps may access files in your Documents folder: click Allow. If you clicked Don't Allow, open System Settings, then Privacy & Security, then Files and Folders, find ForgeOps and switch on Documents Folder.
 
-- If ForgeOps is not in that list, add it under Privacy & Security, then Full Disk Access, using the + button.
-- Recreating the app with `npm run app:mac` keeps the same signed identity, so the permission should survive it. If it stops working after recreating the app, check the setting again.
+- The app is an AppleScript applet that runs `Contents/Resources/launch.sh`. It has to be: when an app's main program is a shell script, macOS attributes the request to `/bin/bash`, never prompts, and ForgeOps does not appear in Files and Folders at all.
+- Recreating the app with `npm run app:mac` keeps the same signed identity, so the permission normally survives. If it stops working after recreating the app, check the setting again.
 - The launcher writes what it did to `~/Library/Logs/ForgeOps/launcher.log`, which is outside Documents and readable even when access is blocked.
 
 ## Pages
