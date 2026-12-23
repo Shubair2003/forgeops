@@ -27,7 +27,6 @@ Priorities: **P1** should be done before relying on the feature · **P2** worth 
 - [ ] **P2** Decide which system is the master copy for job applications: `applications/tracker.csv` or ForgeOps. The CSV was imported once; ForgeOps does not write back to it.
 - [ ] **P2** Add ESLint. It was left out to save disk space on the build machine; `npm run typecheck` is the only static check.
 - [ ] **P2** Use one copy of ForgeOps day to day. The browser version (`data/` in the repository) and the desktop app (`~/Library/Application Support/ForgeOps/data`) keep separate databases; the desktop app started with a copy of the browser version's data on 23 Dec 2026.
-- [ ] **P3** Choose a licence before publishing the repository.
 
 ## Done
 - [x] Repository, 38-table schema, migrations applied at start-up, starter content

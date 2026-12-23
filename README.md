@@ -4,6 +4,19 @@ A personal DevOps career operating system. One local app for the whole path from
 
 Everything runs on your own machine against a single SQLite file. No account, no cloud service and no AI subscription is needed.
 
+ForgeOps is a personal project by Basheer Ahmed Shubair. I built it for my own use while working towards a DevOps role, and I'm sharing it as it is in case it helps someone on the same path. It is not a product and comes with no support or warranty, but issues and suggestions are welcome.
+
+## Download
+
+Get the latest installer from the [Releases page](https://github.com/Shubair2003/forgeops/releases/latest):
+
+| System | File | First open |
+|---|---|---|
+| Mac with Apple silicon (M1 or newer) | `ForgeOps-<version>-mac-arm64.dmg` | Drag ForgeOps to Applications. The app is not notarised by Apple, so the first time right-click it, choose **Open**, then **Open** again |
+| Windows 10 or 11, 64-bit | `ForgeOps-Setup-<version>-windows-x64.exe` | The installer is not code-signed, so Windows SmartScreen may warn: choose **More info**, then **Run anyway**. No administrator password is needed |
+
+The desktop app needs nothing else installed. Your data stays on your computer, in `~/Library/Application Support/ForgeOps` on a Mac or `%APPDATA%\ForgeOps` on Windows. Intel Macs and Linux are not packaged; run it from source instead (below). The Windows build has been checked but not yet tested on a Windows PC, so please open an issue if something goes wrong.
+
 ## What makes it different from a checklist
 
 ForgeOps only counts what can be checked.
@@ -150,4 +163,4 @@ Copy the whole `data` directory to back everything up. Settings also offers a JS
 
 ## Licence
 
-Private project. Add a licence before publishing.
+[MIT](LICENSE). Use it, change it and share it; keep the copyright notice.

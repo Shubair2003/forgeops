@@ -51,5 +51,7 @@
   "engines": {
     "node": ">=22.12"
   },
-  "description": "ForgeOps: a local-first DevOps career operating system"
+  "description": "ForgeOps: a local-first DevOps career operating system",
+  "license": "MIT",
+  "author": "Basheer Ahmed Shubair"
 }
