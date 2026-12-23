@@ -68,6 +68,16 @@ Run on 16 November 2026, macOS 27 (arm64), Node 26.12, Chrome stable.
 | `npm run verify:restart` | **6 of 6 checks passed** |
 | `npm run build` | Succeeded (run as part of the end-to-end suite) |
 
+### Version 1.0.2 (23 December 2026)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Passed, no errors |
+| `npm test` | **155 passed** |
+| `npm run test:e2e` | **34 passed** |
+| Text contrast, 21 pages × light and dark | No text under 4.5:1 (3:1 for large text) after the colour changes |
+| Installed Mac app | Light chosen in the sidebar: page and title bar both turn light |
+
 ### Version 1.0.1 (23 December 2026)
 
 | Check | Result |

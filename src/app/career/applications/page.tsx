@@ -53,14 +53,14 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Link href={link()} className={chip(!f.status)}>
-          All <span className="num text-fg-faint">{stats.total}</span>
+          All <span className="num text-fg-muted">{stats.total}</span>
         </Link>
         <Link href={link("active")} className={chip(f.status === "active")}>
           Active
         </Link>
         {APPLICATION_STATUSES.filter((s) => stats.byStatus[s] > 0).map((s) => (
           <Link key={s} href={link(s)} className={chip(f.status === s)}>
-            {APPLICATION_STATUS_LABEL[s]} <span className="num text-fg-faint">{stats.byStatus[s]}</span>
+            {APPLICATION_STATUS_LABEL[s]} <span className="num text-fg-muted">{stats.byStatus[s]}</span>
           </Link>
         ))}
         <form method="get" className="ml-auto flex gap-2" role="search">

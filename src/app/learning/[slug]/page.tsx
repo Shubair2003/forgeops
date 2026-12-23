@@ -44,7 +44,7 @@ function Step({ n, title, intro, state, icon, children, footer, testId }: { n: n
   return (
     <section data-testid={testId} data-step-state={state} className={`rounded-xl border bg-surface ${state === "current" ? "border-accent/60 shadow-[0_0_0_1px_var(--color-accent-soft)]" : "border-border"}`}>
       <header className="flex items-start gap-3 px-5 pt-4">
-        <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${state === "done" ? "bg-ok-soft text-ok" : state === "current" ? "bg-accent text-white" : "bg-surface-3 text-fg-muted"}`}>{state === "done" ? <Check size={14} /> : n}</span>
+        <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${state === "done" ? "bg-ok-soft text-ok" : state === "current" ? "bg-accent text-accent-fg" : "bg-surface-3 text-fg-muted"}`}>{state === "done" ? <Check size={14} /> : n}</span>
         <div className="min-w-0 flex-1">
           <h2 className="flex items-center gap-2 text-[15px] font-semibold text-fg">
             <span className="text-fg-faint">{icon}</span>

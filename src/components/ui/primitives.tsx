@@ -254,7 +254,7 @@ export function Tabs({ tabs, current }: { tabs: { key: string; label: string; hr
         >
           {t.icon}
           {t.label}
-          {t.count != null ? <span className="num rounded bg-surface-3 px-1 text-[11px] text-fg-faint">{t.count}</span> : null}
+          {t.count != null ? <span className="num rounded bg-surface-3 px-1 text-[11px] text-fg-muted">{t.count}</span> : null}
         </Link>
       ))}
     </nav>

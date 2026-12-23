@@ -3,6 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { cookies } from "next/headers";
 import { Sidebar } from "@/components/sidebar";
+import { parseThemePref, THEME_COOKIE } from "@/lib/theme";
 import { ToastProvider } from "@/components/ui/toast";
 import { getProfile } from "@/server/services/profile";
 import "./globals.css";
@@ -16,10 +17,11 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const theme = (await cookies()).get("theme")?.value === "light" ? "light" : "dark";
+  // "system" leaves data-theme off, so the colours follow the computer's light or dark setting.
+  const theme = parseThemePref((await cookies()).get(THEME_COOKIE)?.value);
   const profile = getProfile();
   return (
-    <html lang="en" data-theme={theme} className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" data-theme={theme === "system" ? undefined : theme} className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
         <ToastProvider>
           <div className="md:flex">

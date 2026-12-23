@@ -196,6 +196,32 @@ function isLocal(url) {
   return url === origin || url.startsWith(`${origin}/`)
 }
 
+// --- light and dark ---------------------------------------------------------------------
+// The page stores its choice (System, Light or Dark) in a `theme` cookie. The window frame
+// (title bar, and the background shown while a page loads) follows the same choice.
+
+const BACKGROUND = { dark: '#0a0e1a', light: '#f6f7f8' }
+
+function applyTheme(value) {
+  nativeTheme.themeSource = value === 'light' || value === 'dark' ? value : 'system'
+}
+
+async function followThemeCookie() {
+  const ses = session.defaultSession
+  try {
+    const [cookie] = await ses.cookies.get({ url: origin, name: 'theme' })
+    applyTheme(cookie?.value)
+  } catch (error) {
+    log(`Could not read the theme setting: ${error.message}`)
+  }
+  ses.cookies.on('changed', (_event, cookie, _cause, removed) => {
+    if (cookie.name === 'theme') applyTheme(removed ? 'system' : cookie.value)
+  })
+  nativeTheme.on('updated', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setBackgroundColor(nativeTheme.shouldUseDarkColors ? BACKGROUND.dark : BACKGROUND.light)
+  })
+}
+
 function lockDown() {
   const ses = session.defaultSession
   // Only the local ForgeOps server, plus data: and blob: URLs and the developer tools.
@@ -224,7 +250,7 @@ function createWindow() {
     minHeight: 500,
     show: false,
     title: 'ForgeOps',
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#0a0e1a' : '#f6f7f8',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? BACKGROUND.dark : BACKGROUND.light,
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
@@ -302,6 +328,7 @@ async function launch() {
     const port = await choosePort()
     origin = `http://127.0.0.1:${port}`
     lockDown()
+    await followThemeCookie()
     startServer(port)
     await waitUntilReady()
     log('ForgeOps is ready.')

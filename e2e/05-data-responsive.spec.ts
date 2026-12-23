@@ -92,17 +92,7 @@ test.describe("planner, settings and data", () => {
     expect(after.counts.applications).toBe(3);
     expect(after.counts.lab_attempts).toBe(1);
   });
-
-  test("the theme toggle switches and is remembered", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.locator("aside").getByRole("button", { name: "Switch to light theme" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.locator("aside").getByRole("button", { name: "Switch to dark theme" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  });
+  // The theme switch has its own suite: 07-appearance.spec.ts.
 });
 
 test.describe("phone layout", () => {

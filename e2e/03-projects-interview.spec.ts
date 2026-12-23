@@ -84,7 +84,7 @@ test.describe("interview practice", () => {
 
     for (let i = 0; i < 3; i++) {
       await expect(page.getByText(`${i + 1} of 3`)).toBeVisible();
-      const radios = page.getByRole("radio");
+      const radios = page.getByRole("main").getByRole("radio"); // the answer options, not the theme switch
       if ((await radios.count()) > 0) {
         await expect(page.getByRole("button", { name: "Check answer" })).toBeDisabled();
         await radios.first().click();

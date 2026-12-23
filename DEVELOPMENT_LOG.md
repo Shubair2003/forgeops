@@ -190,3 +190,14 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 
 **Verified:** type check; 155 unit and integration tests (new: fresh-install defaults, welcome-step rules, the existing-database path, next skill); 34 end-to-end tests (new: the guided steps, first run); the packaged Mac app on an empty database (welcome card, nothing passed) and on the real database (no welcome card, 123 applications intact). The first install exposed that opening an existing database skipped the "already set up" marker; it was fixed and given its own test before release.
 
+## 1.0.2: light and dark mode (23 Dec 2026)
+
+**Before.** Light mode existed but was an unlabelled sun icon in the sidebar, there was no way to follow the computer's setting, and the desktop window's title bar stayed dark.
+
+**Done.**
+- A System / Light / Dark switch at the bottom of the sidebar and, with words, in a new Appearance card at the top of Settings. System is the default: no theme is forced and the colours follow the computer through `prefers-color-scheme`, switching live when it changes. The choice is kept in the `theme` cookie (an old `light` or `dark` value still works).
+- The desktop app reads the same cookie and sets Electron's `nativeTheme`, so the title bar and the background shown while a page loads match the page.
+- Contrast: a script measured every text element against its real background on 21 pages in both themes (42 page views). Faint grey text was 3.4 to 3.9:1 in both themes and the light accent 4.25:1, under the 4.5:1 needed for small text. The faint grey, muted grey, accent and badge colours were adjusted, and two counters moved to a darker grey; the re-run found nothing under the threshold. The current step number on a skill page was white on orange in dark mode (2.6:1) and now uses the accent's own text colour.
+
+**Verified:** 155 unit and integration tests; 34 end-to-end tests (new: System follows the computer, Light and Dark survive a reload, the Settings switch; two older tests updated for the new switch); the installed Mac app switched to Light, with the title bar following.
+

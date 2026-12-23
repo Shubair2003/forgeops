@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-/* ForgeOps design tokens. Dark is the default; light is opt-in via data-theme. */
+/* ForgeOps design tokens. data-theme="light" or "dark" forces a theme; with no data-theme
+   (the "System" choice) the colours follow the computer through prefers-color-scheme. */
 :root {
   --bg: #0a0e1a;
   --surface: #10162a;
@@ -10,7 +11,7 @@
   --border-strong: #33405f;
   --fg: #eceff6;
   --fg-muted: #9ca7bd;
-  --fg-faint: #6a7691;
+  --fg-faint: #8590aa;
   --accent: #f4813f;
   --accent-hover: #f79559;
   --accent-fg: #170a02;
@@ -39,19 +40,19 @@
   --border: #dde1e6;
   --border-strong: #c3c9d1;
   --fg: #16191d;
-  --fg-muted: #555e6b;
-  --fg-faint: #7d8693;
-  --accent: #c2551a;
-  --accent-hover: #a94712;
+  --fg-muted: #4a525e;
+  --fg-faint: #636c78;
+  --accent: #a8440f;
+  --accent-hover: #9c3f0e;
   --accent-fg: #ffffff;
-  --accent-soft: rgb(194 85 26 / 0.1);
-  --ok: #1a7f37;
+  --accent-soft: rgb(179 74 18 / 0.1);
+  --ok: #146c2e;
   --ok-soft: rgb(26 127 55 / 0.1);
-  --warn: #946200;
+  --warn: #7f5400;
   --warn-soft: rgb(148 98 0 / 0.1);
-  --danger: #c62828;
+  --danger: #b21f1f;
   --danger-soft: rgb(198 40 40 / 0.09);
-  --info: #1f6fd0;
+  --info: #1a5fb4;
   --info-soft: rgb(31 111 208 / 0.09);
   --series-1: #2a78d6;
   --series-2: #eb6834;
@@ -59,6 +60,38 @@
   --series-4: #eda100;
   --page-wash: none;
   color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f6f7f8;
+    --surface: #ffffff;
+    --surface-2: #f1f3f5;
+    --surface-3: #e7eaee;
+    --border: #dde1e6;
+    --border-strong: #c3c9d1;
+    --fg: #16191d;
+    --fg-muted: #4a525e;
+    --fg-faint: #636c78;
+    --accent: #a8440f;
+    --accent-hover: #9c3f0e;
+    --accent-fg: #ffffff;
+    --accent-soft: rgb(179 74 18 / 0.1);
+    --ok: #146c2e;
+    --ok-soft: rgb(26 127 55 / 0.1);
+    --warn: #7f5400;
+    --warn-soft: rgb(148 98 0 / 0.1);
+    --danger: #b21f1f;
+    --danger-soft: rgb(198 40 40 / 0.09);
+    --info: #1a5fb4;
+    --info-soft: rgb(31 111 208 / 0.09);
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --series-3: #1baf7a;
+    --series-4: #eda100;
+    --page-wash: none;
+    color-scheme: light;
+  }
 }
 
 @theme inline {

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { ThemeSwitch } from "@/components/theme-switch";
+import { parseThemePref, THEME_COOKIE } from "@/lib/theme";
 import { Download } from "lucide-react";
 import { DataToolsImport } from "@/components/data-tools-wrapper";
 import { ActionButton, ActionForm } from "@/components/ui/action-form";
@@ -14,17 +17,27 @@ export const metadata = { title: "Settings" };
 
 const kb = (n: number) => (n > 1_048_576 ? `${(n / 1_048_576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
   const p = getProfile();
   const ai = getAiStatus();
   const info = databaseInfo();
   const backups = listBackups();
   const areas = listRoadmap();
   const rows = (t: string) => info.counts[t] ?? 0;
+  const theme = parseThemePref((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
     <>
       <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Settings" }]} title="Settings" description="Your profile, the optional AI assistant, and your data. Everything is stored in one SQLite file on this machine." />
+      <Card id="appearance" className="mb-6">
+        <CardBody className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-[14px] font-semibold text-fg">Appearance</p>
+            <p className="mt-0.5 text-[12.5px] text-fg-muted">System matches your computer's light or dark setting and switches with it. The same switch is at the bottom of the sidebar.</p>
+          </div>
+          <ThemeSwitch initial={theme} />
+        </CardBody>
+      </Card>
       <div className="grid gap-6 xl:grid-cols-2">
         <Card id="profile">
           <CardHeader title="Profile" description="Used to personalise priorities and the weekly study target. Change it whenever your situation changes." actions={<Link href="/setup" className="link text-[12.5px]">Open the welcome questions</Link>} />

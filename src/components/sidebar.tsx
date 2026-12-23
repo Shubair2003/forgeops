@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeSwitch } from "@/components/theme-switch";
+import type { ThemePref } from "@/lib/theme";
 import {
   Award,
   Bot,
@@ -16,10 +18,8 @@ import {
   ListChecks,
   Menu,
   MessagesSquare,
-  Moon,
   Send,
   Settings,
-  Sun,
   Target,
   Wrench,
   X,
@@ -58,26 +58,6 @@ function isActive(pathname: string, href: string): boolean {
   // "/interview" should not light up for "/interview/questions", which has its own entry.
   const moreSpecific = NAV.flatMap((g) => g.items).some((i) => i.href !== href && i.href.startsWith(href + "/") && (pathname === i.href || pathname.startsWith(i.href + "/")));
   return !moreSpecific && pathname.startsWith(href + "/");
-}
-
-function ThemeToggle({ initial }: { initial: "dark" | "light" }) {
-  const [theme, setTheme] = useState(initial);
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        const next = theme === "dark" ? "light" : "dark";
-        setTheme(next);
-        document.documentElement.dataset.theme = next;
-        document.cookie = `theme=${next}; path=/; max-age=31536000; samesite=lax`;
-      }}
-      className="flex h-7 w-7 items-center justify-center rounded-md text-fg-faint hover:bg-surface-2 hover:text-fg"
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-    >
-      {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-    </button>
-  );
 }
 
 function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
@@ -125,7 +105,7 @@ function Brand() {
   );
 }
 
-export function Sidebar({ theme, userName }: { theme: "dark" | "light"; userName: string }) {
+export function Sidebar({ theme, userName }: { theme: ThemePref; userName: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -138,7 +118,7 @@ export function Sidebar({ theme, userName }: { theme: "dark" | "light"; userName
       <Link href="/settings" className="min-w-0 truncate text-[12px] text-fg-muted hover:text-fg" title="Profile and settings">
         {userName || "Set up your profile"}
       </Link>
-      <ThemeToggle initial={theme} />
+      <ThemeSwitch initial={theme} compact />
     </div>
   );
 
