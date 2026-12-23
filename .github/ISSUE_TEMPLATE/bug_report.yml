@@ -1,0 +1,39 @@
+name: Something isn't working
+description: A bug, a crash, or ForgeOps not opening.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting it. Please don't paste anything private (your name, employer, salary or keys).
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options:
+        - Mac (Apple silicon)
+        - Windows 10
+        - Windows 11
+        - Running from source (say which system below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ForgeOps version
+      description: On a Mac, ForgeOps → About ForgeOps. On Windows, the installer's file name.
+      placeholder: "1.0.2"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Help → Show ForgeOps Log. Paste the last lines, or say if the app does not open at all.
+      render: text

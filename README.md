@@ -1,165 +1,154 @@
+<div align="center">
+
+<img src="desktop/build/icon.png" width="96" alt="ForgeOps icon">
+
 # ForgeOps
 
-A personal DevOps career operating system. One local app for the whole path from "learning Azure" to "offer in hand": a roadmap with measurable skills, hands-on labs, portfolio projects, interview practice, a job application tracker and a set of everyday DevOps utilities.
+**A study and career planner for becoming a DevOps engineer, on your own computer.**
 
-Everything runs on your own machine against a single SQLite file. No account, no cloud service and no AI subscription is needed.
+Learn the skills in order, practise them in hands-on labs, prepare for interviews and track your job applications, all in one app. No account, no cloud and no subscription.
 
-ForgeOps is a personal project by Basheer Ahmed Shubair. I built it for my own use while working towards a DevOps role, and I'm sharing it as it is in case it helps someone on the same path. It is not a product and comes with no support or warranty, but issues and suggestions are welcome.
+[![Latest release](https://img.shields.io/github/v/release/Shubair2003/forgeops?label=download&color=f4813f)](https://github.com/Shubair2003/forgeops/releases/latest)
+![Mac and Windows](https://img.shields.io/badge/runs%20on-Mac%20%7C%20Windows-5b6b8a)
+[![MIT licence](https://img.shields.io/github/license/Shubair2003/forgeops?color=5b6b8a)](LICENSE)
 
-## Download
+### [⬇ Download for Mac](https://github.com/Shubair2003/forgeops/releases/latest/download/ForgeOps-mac-arm64.dmg) &nbsp;·&nbsp; [⬇ Download for Windows](https://github.com/Shubair2003/forgeops/releases/latest/download/ForgeOps-Setup-windows-x64.exe)
 
-Get the latest installer from the [Releases page](https://github.com/Shubair2003/forgeops/releases/latest):
+<sub>Mac with Apple silicon (M1 or newer) · Windows 10 or 11, 64-bit · [All releases](https://github.com/Shubair2003/forgeops/releases)</sub>
 
-| System | File | First open |
-|---|---|---|
-| Mac with Apple silicon (M1 or newer) | `ForgeOps-<version>-mac-arm64.dmg` | Drag ForgeOps to Applications. The app is not notarised by Apple, so the first time right-click it, choose **Open**, then **Open** again |
-| Windows 10 or 11, 64-bit | `ForgeOps-Setup-<version>-windows-x64.exe` | The installer is not code-signed, so Windows SmartScreen may warn: choose **More info**, then **Run anyway**. No administrator password is needed |
+<br>
 
-The desktop app needs nothing else installed. Your data stays on your computer, in `~/Library/Application Support/ForgeOps` on a Mac or `%APPDATA%\ForgeOps` on Windows. Intel Macs and Linux are not packaged; run it from source instead (below). The Windows build has been checked but not yet tested on a Windows PC, so please open an issue if something goes wrong.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/learning-dark.png">
+  <img src="docs/images/learning-light.png" alt="The Learning page: a Continue card for the current skill and the roadmap of skills grouped by area" width="900">
+</picture>
 
-## What makes it different from a checklist
+</div>
 
-ForgeOps only counts what can be checked.
+## What you can do with it
 
-- A skill becomes **competent** when its completion criteria are ticked, its quiz is passed and a linked lab is completed. Finishing a course or reading a resource never changes a skill's status.
-- A lab is **complete** when every validation check is ticked and a reflection is written.
-- A project's **quality score** counts checklist rows that are verified. A row that needs evidence earns nothing until evidence is attached.
-- **Interview readiness** is the number of questions answered correctly the last time they were asked.
-- Job-description **gap analysis** compares the advert with competent skills, completed labs and verified project requirements, not with what a profile claims.
-- Resume **bullets** are offered only for verified project work, and numbers are never invented.
-
-## Modules
-
-| Module | What it does |
+| | |
 |---|---|
-| Command Centre | Measured progress, ranked daily priorities with reasons, daily plan, weekly objectives, deadlines, trends |
-| Learning | Azure-first roadmap of 15 areas and 70 skills with prerequisites, criteria, notes, resources, assignments and revision schedules |
-| Certifications | AZ-900, AZ-104 and AZ-400 with exam domains mapped to roadmap skills |
-| Labs | 29 step-by-step labs with validation checklists, troubleshooting, cost warnings, evidence and reflection |
-| Projects | 3 flagship and 5 suggested portfolio projects with milestones, dependent tasks, checklists, evidence and README generation |
-| Interview | 125 questions with model answers and rubrics, practice, timed and mock sessions, spaced repetition, weak-area tracking |
-| Career | Applications, companies, job descriptions, gap analysis, interview stages, resume versions, compensation, goals |
-| Workbench | YAML, Dockerfile, Compose, Kubernetes and Terraform checkers, pipeline generators, CIDR calculator, command references |
-| Assistant | Optional AI help (Anthropic, any OpenAI-compatible API, or local Ollama). Off by default |
+| **📚 Learn in order** | A roadmap of 70 DevOps skills in 15 areas, from Linux and networking to Azure, Terraform, Kubernetes and monitoring. The app always shows the one skill to work on next. |
+| **🧪 Practise hands-on** | 29 step-by-step labs, each with checks to confirm it worked and help when it doesn't. Labs that could cost money in the cloud warn you before you start. |
+| **✅ Prove it** | A skill only counts as done when you can show it: a short checklist, a quiz and a completed lab. Reading or watching something never counts on its own. |
+| **🎤 Prepare for interviews** | 125 interview questions with model answers. Practise, run timed mock interviews, and see due questions again before you forget them. |
+| **🛠 Build projects** | Portfolio projects broken into milestones and tasks, with a checklist that only counts what you have evidence for. |
+| **💼 Track your job search** | Applications, companies, interview stages, job-description gap analysis, resume versions and salary offers. |
+| **🔧 Everyday DevOps tools** | Checkers for Dockerfiles, Compose, Kubernetes, YAML and Terraform, plus pipeline generators, a subnet calculator and command references. |
+| **🤖 Optional AI help** | Bring your own Anthropic or OpenAI-compatible key, or use a local Ollama model. Off by default. |
 
-## Quick start
+## How learning works
 
-Requirements: Node.js 22.12 or newer and npm. Nothing else.
+Every skill has the same three steps, and the page highlights the one you are on:
 
-```bash
-npm install
-```
+1. **Learn:** what you will be able to do, links to the official documentation, and a template for notes in your own words.
+2. **Practise:** a hands-on lab and a small assignment.
+3. **Prove it:** a checklist of things you can do without notes, and a quiz. Then mark the skill competent, and ForgeOps reminds you to revise it later.
 
-```bash
-npm run dev
-```
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/skill-dark.png" alt="A skill page showing the three steps: Learn, Practise and Prove it"><br><sub><b>A skill</b>, with the current step highlighted</sub></td>
+    <td width="50%"><img src="docs/images/lab-dark.png" alt="A hands-on lab with numbered steps and validation checks"><br><sub><b>A lab</b>: steps, expected results and checks</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/command-centre-dark.png" alt="The Command Centre with progress measures and today's priorities"><br><sub><b>Command Centre</b>: where you stand and what to do today</sub></td>
+    <td width="50%"><img src="docs/images/workbench-dark.png" alt="The Dockerfile checker listing problems in a sample Dockerfile"><br><sub><b>Workbench</b>: the Dockerfile checker on a sample</sub></td>
+  </tr>
+</table>
 
-Open http://127.0.0.1:3000. The first start creates `data/forgeops.db`, applies the migrations and loads the starter content.
+<sub>Light mode, dark mode, or match your computer: the switch is at the bottom of the sidebar.</sub>
 
-For everyday use, a production build starts faster and uses less memory:
+## Install
 
-```bash
-npm run build
-```
+<details open>
+<summary><b>Mac</b></summary>
 
-```bash
-npm start
-```
+1. Download **ForgeOps-mac-arm64.dmg** and open it.
+2. Drag **ForgeOps** into **Applications**.
+3. The first time only, right-click ForgeOps in Applications, choose **Open**, then **Open** again. macOS asks because the app isn't notarised by Apple, which needs a paid developer account.
 
-To use a different port, set `PORT`, for example `PORT=4000 npm start`.
+</details>
 
-### Desktop app for Mac and Windows
+<details>
+<summary><b>Windows</b></summary>
 
-ForgeOps also comes as a desktop app with its own window, needing nothing installed first. Closing the window quits it completely. Build it with `desktop/build.sh` (`mac`, `win` or `all`); the installers land in `desktop/dist`. See [docs/DESKTOP.md](docs/DESKTOP.md) for installing, where data is kept and how it works.
+1. Download **ForgeOps-Setup-windows-x64.exe** and run it.
+2. If Windows SmartScreen says it protected your PC, choose **More info**, then **Run anyway**. It warns because the installer isn't code-signed.
+3. The installer adds ForgeOps to the Start menu and the desktop. No administrator password is needed.
 
-### Open it with a double-click (macOS)
+</details>
 
-After `npm run build`, create a launcher app:
+When ForgeOps first opens, a short welcome step asks where you are starting from: your target role, any certifications you have passed and how much time you have. You can skip it and fill it in later in Settings.
 
-```bash
-npm run app:mac
-```
+**To update**, install the new version over the old one. Your data is kept separately, and an update or uninstall never touches it.
 
-This puts `ForgeOps.app` in the folder above the repository. To put it somewhere else, pass the folder: `npm run app:mac -- ~/Applications`. Double-click it to start ForgeOps in the background (if it isn't already running) and open it in your browser. No Terminal window stays open. Drag it to the Dock to keep it one click away.
+## Your data stays on your computer
 
-- The first time, macOS asks whether ForgeOps may access files in your Documents folder. Click Allow.
-- The server keeps running after you close the tab, and stops when you log out or restart. To stop it sooner, quit `node` in Activity Monitor.
-- If it cannot start, it shows a message saying why. Server output goes to `data/server.log`.
-- The app remembers where the repository is. If you move the repository, run `npm run app:mac` again.
+- Everything lives in one database on your computer: in `~/Library/Application Support/ForgeOps` on a Mac, in `%APPDATA%\ForgeOps` on Windows. **Help → Show Data Folder** opens it.
+- There is no account and no tracking. The app window only talks to ForgeOps itself; links to websites open in your normal browser.
+- Settings has one-click backups, a full export and import, and a database download.
+- The AI assistant is off unless you turn it on. When you use it, your request and the context you pick (for example your skills or applications, but never your name, employer or pay) go to the provider you chose. Your key is stored encrypted.
 
-The launcher's source is in `scripts/macos`: `create-app.sh` builds a small AppleScript app that runs `launch.sh`, which does the work; `icon.svg` is the icon, and `build-icon.sh` rebuilds `AppIcon.icns` from it.
+## Questions
 
-The server listens on 127.0.0.1 only. ForgeOps has no login, so it is not reachable from other machines unless you change that deliberately (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+<details>
+<summary><b>Is it free?</b></summary>
 
-### Personal details
+Yes, and open source under the [MIT licence](LICENSE). Some labs use cloud services that can cost money. Those labs say so, and ask you to confirm before you start.
+</details>
 
-The starter profile contains only what is common to the roadmap. To pre-fill your own details on first start, create `data/profile.local.json` before starting the app:
+<details>
+<summary><b>Do I need to be online?</b></summary>
 
-```json
-{
-  "name": "Your Name",
-  "employer": "Your employer",
-  "location": "Your city",
-  "careerStart": "2024-01-15",
-  "noticePeriodDays": 30,
-  "weeklyStudyHours": 8,
-  "currentCtcLpa": 6,
-  "targetCtcLpa": 12,
-  "targetDate": "2027-06-30"
-}
-```
+No. ForgeOps works offline. You only need the internet to open the documentation links, for cloud labs, and for the AI assistant if you turn it on.
+</details>
 
-The `data` directory is ignored by git, so nothing personal enters the repository. You can also edit everything later under Settings.
+<details>
+<summary><b>What about Intel Macs, Linux or phones?</b></summary>
 
-## Commands
+The installers are for Apple-silicon Macs and 64-bit Windows. On an Intel Mac or Linux you can run ForgeOps from source in your browser; see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). There is no phone app: the labs need a computer anyway.
+</details>
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Development server with hot reload |
-| `npm run build` then `npm start` | Production build and server |
-| `npm test` | Unit, database, integration and API tests |
-| `npm run test:e2e` | End-to-end browser tests (builds first, uses installed Chrome) |
-| `npm run typecheck` | TypeScript check |
-| `npm run db:backup` | Write a snapshot to `data/backups` |
-| `npm run db:restore -- <file>` | Restore a snapshot |
-| `npm run db:seed` | Re-apply starter content without touching your progress |
-| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
-| `npm run import:tracker -- <csv>` | Import applications from a CSV file |
-| `npm run verify:restart` | Prove data survives a server restart |
-| `npm run app:mac` | Create `ForgeOps.app`, a double-click launcher for macOS |
+<details>
+<summary><b>Is the roadmap only for Azure?</b></summary>
 
-## Your data
+It is Azure-first, with AWS covered by mapping it to Azure concepts. You can add your own areas, skills and labs, or a whole new roadmap, from the app.
+</details>
 
-- Database: `data/forgeops.db`
-- Uploaded evidence: `data/uploads/`
-- Backups: `data/backups/`
-- Encryption key for a stored AI key: `data/secret.key`
+<details>
+<summary><b>Something doesn't work</b></summary>
 
-Copy the whole `data` directory to back everything up. Settings also offers a JSON export, a database download and one-click backup and restore. See [docs/BACKUP.md](docs/BACKUP.md).
+**Help → Show ForgeOps Log** shows what happened. Please [open an issue](https://github.com/Shubair2003/forgeops/issues/new/choose) with your system, the ForgeOps version and what you did. See also [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+</details>
 
-## Documentation
+## About
+
+ForgeOps is a personal project by Basheer Ahmed Shubair. I built it for my own use while working towards a DevOps role, and I'm sharing it as it is in case it helps someone on the same path. It isn't a product and comes with no warranty, but issues and suggestions are welcome.
+
+Some things to know:
+- The Windows installer has been built and checked, but not yet run on a Windows PC.
+- The Workbench checkers are static analysis written for this app, not replacements for hadolint, `kubectl --dry-run=server` or `terraform validate`. When those tools are installed, ForgeOps runs them as well.
+- Certification domain weights come from the Microsoft study guides. Check the current guide before you book an exam.
+- The in-hand pay estimator uses Indian FY 2025-26 new-regime tax slabs and is an estimate, not tax advice.
+
+## For developers
+
+ForgeOps is a Next.js 16 app with TypeScript, Tailwind, SQLite (better-sqlite3 and Drizzle ORM), Recharts, Vitest and Playwright. The desktop app wraps it in Electron, which runs the bundled server on its own Node.js.
 
 | Document | Contents |
 |---|---|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, data flow, the rules each module enforces, how to extend |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Run from source, commands, where the browser version keeps data |
+| [docs/DESKTOP.md](docs/DESKTOP.md) | The desktop app: how it works, building and releasing it |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Structure, data flow, the rules each module enforces |
 | [docs/DATABASE.md](docs/DATABASE.md) | Schema, relationships, migrations |
 | [docs/BACKUP.md](docs/BACKUP.md) | Backup, restore, export, import, moving to another machine |
-| [docs/TESTING.md](docs/TESTING.md) | Test suites, how to run them, latest results |
-| [docs/DESKTOP.md](docs/DESKTOP.md) | Desktop app for Mac and Windows: installing, data, building |
+| [docs/TESTING.md](docs/TESTING.md) | Test suites and latest results |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running permanently, Docker, security notes |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems and fixes |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Known limitations and future work |
-| [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | What was built in each phase and why |
-| [TODO.md](TODO.md) | Outstanding tasks by priority |
-
-## Honest limits
-
-- The Dockerfile and Kubernetes checkers and the Terraform helper are static analysis written for this app. They are labelled as such in the interface and do not replace hadolint, `kubectl --dry-run=server`, `terraform validate` or a security scanner. When `docker compose`, `terraform` or `hadolint` is installed, the app uses the real tool as well and says so.
-- Labs never run commands for you and never create cloud resources. Labs that cost money say so and require a confirmation before an attempt can start.
-- The AI providers are tested against local stand-in servers. They have not been run against the real provider services from the machine this was built on.
-- The Docker image has not been built or run: the Docker daemon was not available during development.
-- Certification domain weights were entered from the Microsoft study guides and should be checked against the current guide before booking an exam.
-- The in-hand pay estimator uses FY 2025-26 new-regime tax slabs and is an estimate, not tax advice.
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release |
+| [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) | How it was built, phase by phase |
 
 ## Licence
 

@@ -46,9 +46,9 @@ export function Findings({ result }: { result: CheckResponse }) {
           </Badge>
         ) : (
           <>
-            <Badge tone={errors ? "danger" : "neutral"}>{errors} errors</Badge>
-            <Badge tone={warnings ? "warn" : "neutral"}>{warnings} warnings</Badge>
-            <Badge tone={infos ? "info" : "neutral"}>{infos} suggestions</Badge>
+            <Badge tone={errors ? "danger" : "neutral"}>{errors} {errors === 1 ? "error" : "errors"}</Badge>
+            <Badge tone={warnings ? "warn" : "neutral"}>{warnings} {warnings === 1 ? "warning" : "warnings"}</Badge>
+            <Badge tone={infos ? "info" : "neutral"}>{infos} {infos === 1 ? "suggestion" : "suggestions"}</Badge>
           </>
         )}
       </div>

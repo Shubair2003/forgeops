@@ -54,5 +54,21 @@ What the build does:
 
 How the app works: `desktop/main.js` starts the bundled server by running the app's own executable as Node.js (`ELECTRON_RUN_AS_NODE=1`), so no separate Node.js is shipped, then opens a window on it. The database driver works here because it is built on Node's stable add-on interface (N-API).
 
+## Releasing a new version
+
+1. Bump `version` in `desktop/package.json` and add an entry to `CHANGELOG.md`.
+2. Run `desktop/build.sh all`, then install and open the Mac app (`desktop/build.sh install`).
+3. Tag and publish. Upload the installers twice: once with the version in the name, and once with the fixed names the README's download buttons point at (`ForgeOps-mac-arm64.dmg`, `ForgeOps-Setup-windows-x64.exe`), so those buttons always give the latest version.
+
+```bash
+git tag -a v1.2.3 -m "ForgeOps 1.2.3" && git push origin v1.2.3
+```
+
+```bash
+gh release create v1.2.3 --title "ForgeOps 1.2.3" --notes-file notes.md desktop/dist/ForgeOps-1.2.3-mac-arm64.dmg desktop/dist/ForgeOps-Setup-1.2.3-windows-x64.exe desktop/dist/ForgeOps-mac-arm64.dmg desktop/dist/ForgeOps-Setup-windows-x64.exe SHA256SUMS.txt
+```
+
+To refresh the README screenshots, see `scripts/screenshots.mjs`.
+
 ## What has and has not been tested
 See [TESTING.md](TESTING.md) for the latest results. In short: the Mac app is built, installed and opened on a Mac. The Windows installer is built on a Mac and its contents checked, but it has **not been run on Windows**.

@@ -1,0 +1,11 @@
+name: Suggestion
+description: An idea for a feature, a lab, a skill or a question.
+labels: [suggestion]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like ForgeOps to do, and what would it help you with?
+    validations:
+      required: true
