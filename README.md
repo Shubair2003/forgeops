@@ -27,7 +27,7 @@ Learn the skills in order, practise them in hands-on labs, prepare for interview
 
 ## What you can do with it
 
-| | |
+| Feature | What it does |
 |---|---|
 | **📚 Learn in order** | A roadmap of 70 DevOps skills in 15 areas, from Linux and networking to Azure, Terraform, Kubernetes and monitoring. The app always shows the one skill to work on next. |
 | **🧪 Practise hands-on** | 29 step-by-step labs, each with checks to confirm it worked and help when it doesn't. Labs that could cost money in the cloud warn you before you start. |
