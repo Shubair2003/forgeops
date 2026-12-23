@@ -7,6 +7,7 @@ Priorities: **P1** should be done before relying on the feature · **P2** worth 
 ### Not verified
 - [ ] **P1** Build and run the Docker image. The `Dockerfile` and `compose.yaml` were written without a Docker daemon available and have never been built.
 - [ ] **P1** Call each AI provider for real (Anthropic, an OpenAI-compatible endpoint, Ollama). Only local stand-in servers have been used so far.
+- [ ] **P1** Install and open the Windows desktop app on a Windows PC (`desktop/dist/ForgeOps-Setup-1.0.0-windows-x64.exe`). It was built on a Mac and its contents checked, but never run on Windows.
 - [ ] **P2** Try the macOS LaunchAgent in `docs/DEPLOYMENT.md`. It is documented but was not loaded.
 - [ ] **P2** Check the AZ-104 and AZ-400 domain names and weights against the current Microsoft study guides, and correct them on the certification pages if they have changed.
 - [ ] **P2** Check the starter resource links still resolve. They point at official documentation but were not fetched during the build.
@@ -25,6 +26,7 @@ Priorities: **P1** should be done before relying on the feature · **P2** worth 
 ### Housekeeping
 - [ ] **P2** Decide which system is the master copy for job applications: `applications/tracker.csv` or ForgeOps. The CSV was imported once; ForgeOps does not write back to it.
 - [ ] **P2** Add ESLint. It was left out to save disk space on the build machine; `npm run typecheck` is the only static check.
+- [ ] **P2** Use one copy of ForgeOps day to day. The browser version (`data/` in the repository) and the desktop app (`~/Library/Application Support/ForgeOps/data`) keep separate databases; the desktop app started with a copy of the browser version's data on 23 Dec 2026.
 - [ ] **P3** Choose a licence before publishing the repository.
 
 ## Done

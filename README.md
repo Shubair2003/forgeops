@@ -55,6 +55,10 @@ npm start
 
 To use a different port, set `PORT`, for example `PORT=4000 npm start`.
 
+### Desktop app for Mac and Windows
+
+ForgeOps also comes as a desktop app with its own window, needing nothing installed first. Closing the window quits it completely. Build it with `desktop/build.sh` (`mac`, `win` or `all`); the installers land in `desktop/dist`. See [docs/DESKTOP.md](docs/DESKTOP.md) for installing, where data is kept and how it works.
+
 ### Open it with a double-click (macOS)
 
 After `npm run build`, create a launcher app:
@@ -128,6 +132,7 @@ Copy the whole `data` directory to back everything up. Settings also offers a JS
 | [docs/DATABASE.md](docs/DATABASE.md) | Schema, relationships, migrations |
 | [docs/BACKUP.md](docs/BACKUP.md) | Backup, restore, export, import, moving to another machine |
 | [docs/TESTING.md](docs/TESTING.md) | Test suites, how to run them, latest results |
+| [docs/DESKTOP.md](docs/DESKTOP.md) | Desktop app for Mac and Windows: installing, data, building |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Running permanently, Docker, security notes |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common problems and fixes |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Known limitations and future work |

@@ -34,7 +34,7 @@ describe("read endpoints", () => {
   it("reports health and the seed version", async () => {
     const res = await health(get("/api/health"), undefined as never);
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ status: "ok", seedVersion: "1" });
+    expect(await res.json()).toMatchObject({ status: "ok", app: "ForgeOps", desktop: false, seedVersion: "1" });
     expect(res.headers.get("cache-control")).toBe("no-store");
   });
 

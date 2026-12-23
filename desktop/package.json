@@ -1,0 +1,18 @@
+{
+  "name": "forgeops-desktop",
+  "productName": "ForgeOps",
+  "version": "1.0.0",
+  "description": "ForgeOps, your DevOps career operating system, in its own window.",
+  "author": "ForgeOps",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "./build.sh all",
+    "build:mac": "./build.sh mac",
+    "build:win": "./build.sh win"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

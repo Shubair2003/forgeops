@@ -68,6 +68,25 @@ Run on 16 November 2026, macOS 27 (arm64), Node 26.12, Chrome stable.
 | `npm run verify:restart` | **6 of 6 checks passed** |
 | `npm run build` | Succeeded (run as part of the end-to-end suite) |
 
+### Desktop app (23 December 2026)
+
+After adding the desktop app (and an `app` and `desktop` field to `/api/health`), on macOS 27 (arm64):
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Passed, no errors |
+| `npm test` | **147 passed**, 0 failed |
+| Bundled server started by `build.sh` with Electron's Node.js on an empty database | Health check and Command Centre both answered; database created |
+| Installed Mac app opened with `open`, from cold | Window loaded the real data in about 3–5 seconds; five main pages returned 200 |
+| Opening it a second time while running | No second copy started |
+| Quit from the ForgeOps menu, and separately a terminate signal | App and server both stopped; port 47320 closed; database integrity check `ok` |
+| Bundled server run with the build folder hidden | All pages returned 200, so the app does not depend on the build machine's folders |
+| Windows installer contents | 64-bit Windows program, the Windows build of the database driver, migrations and server present |
+
+Not run: the end-to-end suite was not re-run (no page changed), and **the Windows installer has not been run on Windows**.
+
+The type check and tests ran on the build folder's copy of the source, which matched the repository file for file. In the repository itself they stalled, because iCloud had moved most of `node_modules` to the cloud to save space.
+
 The end-to-end suite took five runs to reach a clean pass. The earlier runs are worth recording because they are how the defects below were found.
 
 ## Defects found by testing, and fixed
@@ -93,6 +112,7 @@ Stated plainly so nothing here is mistaken for verified:
 - **Real AI providers.** No request was sent to Anthropic, OpenAI or a running Ollama. The provider code is exercised against local stand-in HTTP servers that return responses in each provider's documented shape.
 - **Real CLI tools in the workbench.** `terraform`, `hadolint` and a working `docker compose` were not installed, so the code paths that call them ran only as far as detecting their absence. The static analysis paths are fully tested.
 - **Lab commands.** The labs were written from knowledge of the tools and reviewed, but not executed.
+- **The Windows desktop app.** The installer was built on a Mac and its contents inspected, but it has never been installed or opened on Windows.
 - **Browsers other than Chrome**, and screen readers.
 - **Large data volumes.** Tested with the starter content and about 125 applications. Queries load whole tables and filter in memory, which is fine at this size.
 - **Linting.** ESLint is not installed; type checking is the only static analysis.

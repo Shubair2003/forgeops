@@ -154,3 +154,23 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 **Lesson.** Test a launcher the way a user starts it: from cold, through Finder or `open`, with nothing already running.
 
 **Follow-up the same day.** Signing alone did not help: ForgeOps never appeared in Files and Folders. Watching the privacy daemon showed why: the request came from `/bin/bash` (`identifier=com.apple.bash`), because the bundle's main program was a shell script, and macOS never prompts for system binaries. `create-app.sh` now builds an AppleScript applet (a real program) that runs `launch.sh`. The request is then attributed to `local.forgeops.launcher`, macOS shows its prompt, and the answer is remembered. Verified with real `open` launches from cold: the first showed the prompt and started after Allow; the second started in 3 seconds with no prompt.
+
+## Desktop app for Mac and Windows (23 Dec 2026)
+
+**Done**
+- `desktop/`: an Electron app that opens ForgeOps in its own window, modelled on the LifeOS desktop app. It starts a standalone build of the ForgeOps server bundled inside the app, on 127.0.0.1 only, using Electron's own Node.js, so nothing needs installing. Closing the window quits the app and stops the server; the server also stops if the app dies, because it watches a pipe the app holds open.
+- Data lives in the system's app-data folder (`~/Library/Application Support/ForgeOps/data`, `%APPDATA%\ForgeOps\data`), so the app never needs access to Documents and reinstalling never touches it.
+- The window only loads the local server; other requests are blocked and website links open in the normal browser. One copy at a time; window size and position remembered; a log and the data folder are reachable from the Help menu.
+- `desktop/build.sh` builds the Mac DMG and the Windows installer, outside `~/Documents`. Each runtime contains only that system's database driver binary, and the build stops if any other compiled code is present. Next.js's image optimiser (sharp) is left out: ForgeOps does not use it, and its binary is for one system only.
+- `next.config.ts`: `DESKTOP_BUILD=1` builds into `.next-desktop` so it never replaces the `npm start` build; the file-tracing root is pinned to the project, because a stray `package-lock.json` in the home folder had been changing it.
+- `/api/health` now also reports `app` and `desktop`, so the desktop app never attaches to a ForgeOps started some other way.
+
+**Verified** (details in `docs/TESTING.md`): type check and 147 tests; the bundled server on its own; the installed Mac app from a cold `open`, a second open, Quit and a terminate signal; the server with the build folder hidden; the Windows installer's contents.
+
+**Not verified**: the Windows app has not been run on Windows.
+
+**Problems met**
+- iCloud had moved about 30,000 files of `node_modules` and some source files to the cloud, which stalled a build for over ten minutes. Source files were downloaded again; builds now happen in `~/Library/Caches`.
+- The first build stopped on sharp's Mac binary inside the runtime, caught by the check for stray compiled code.
+- Electron 45 downloads its binary on first use rather than at install, so the build fetches it explicitly.
+
