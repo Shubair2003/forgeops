@@ -2,7 +2,7 @@
 
 Downloads are on the [Releases page](https://github.com/Shubair2003/forgeops/releases). Updating keeps your data.
 
-## 1.0.3 (unreleased)
+## 1.0.3 (23 December 2026)
 
 - The GitHub page is reorganised for people deciding whether to download: download buttons, screenshots, install steps and common questions first; developer notes moved to [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 - Bug reports and suggestions now use short forms.
