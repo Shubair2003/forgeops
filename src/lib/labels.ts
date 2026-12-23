@@ -5,7 +5,7 @@ export const SKILL_STATUS_LABEL: Record<SkillStatus, string> = {
   not_started: "Not started",
   learning: "Learning",
   practising: "Practising",
-  assessment_pending: "Assessment pending",
+  assessment_pending: "Ready to check",
   competent: "Competent",
   needs_revision: "Needs revision",
 };

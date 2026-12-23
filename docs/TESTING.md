@@ -68,6 +68,18 @@ Run on 16 November 2026, macOS 27 (arm64), Node 26.12, Chrome stable.
 | `npm run verify:restart` | **6 of 6 checks passed** |
 | `npm run build` | Succeeded (run as part of the end-to-end suite) |
 
+### Version 1.0.1 (23 December 2026)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Passed, no errors |
+| `npm test` | **155 passed**, 0 failed, 11 files |
+| `npm run test:e2e` | **34 passed**, 0 failed |
+| Packaged Mac app on an empty database | Welcome card shown; no certification passed; no goals, salary or role |
+| Packaged Mac app on an existing database | No welcome card; data intact; integrity check `ok` |
+
+The Windows installer was rebuilt but, as before, not run on Windows.
+
 ### Desktop app (23 December 2026)
 
 After adding the desktop app (and an `app` and `desktop` field to `/api/health`), on macOS 27 (arm64):

@@ -118,6 +118,42 @@ export function listRoadmap(roadmapId?: number, db: DB = getDb()): RoadmapCatego
   });
 }
 
+/** The three steps every skill goes through, derived from its status. */
+export type SkillStep = "learn" | "practise" | "prove" | "done";
+export function skillStep(status: SkillStatus): SkillStep {
+  if (status === "competent") return "done";
+  if (status === "practising") return "practise";
+  if (status === "assessment_pending" || status === "needs_revision") return "prove";
+  return "learn";
+}
+
+export type NextUp = { skill: RoadmapSkill; area: RoadmapCategory; kind: "continue" | "start" };
+
+/**
+ * The one skill to work on now: the first skill already under way, in roadmap
+ * order; otherwise the first skill whose prerequisites are met, preferring the
+ * focus area. Null when everything is competent or locked.
+ */
+export function nextUp(areas: RoadmapCategory[], focusCategoryId: number | null = null): NextUp | null {
+  for (const area of areas) {
+    const skill = area.skills.find((s) => s.status !== "not_started" && s.status !== "competent");
+    if (skill) return { skill, area, kind: "continue" };
+  }
+  const ordered = [...areas.filter((a) => a.id === focusCategoryId), ...areas.filter((a) => a.id !== focusCategoryId)];
+  for (const area of ordered) {
+    const skill = area.skills.find((s) => s.status === "not_started" && s.ready);
+    if (skill) return { skill, area, kind: "start" };
+  }
+  return null;
+}
+
+/** The skill after this one in roadmap order, for a “Next skill” link. */
+export function skillAfter(areas: RoadmapCategory[], skillId: number): RoadmapSkill | null {
+  const flat = areas.flatMap((a) => a.skills);
+  const i = flat.findIndex((s) => s.id === skillId);
+  return i >= 0 ? (flat.slice(i + 1).find((s) => s.status !== "competent") ?? null) : null;
+}
+
 export function learningStats(db: DB = getDb()) {
   const rows = db.select({ status: skills.status }).from(skills).all();
   const byStatus = Object.fromEntries(SKILL_STATUSES.map((s) => [s, 0])) as Record<SkillStatus, number>;

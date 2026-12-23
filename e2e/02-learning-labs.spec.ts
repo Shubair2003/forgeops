@@ -5,9 +5,9 @@ test.describe("learning and labs", () => {
   test("a skill cannot be marked competent before the gate is satisfied", async ({ page }) => {
     await page.goto("/learning/git-fundamentals");
     await expect(page.getByTestId("competency-gate").locator('[data-met="false"]')).toHaveCount(3);
-    await page.getByRole("button", { name: "Mark competent" }).click();
-    await expect(errorToast(page)).toContainText("cannot be marked competent yet");
-    await page.reload();
+    // The button stays disabled until the gate is met (the server refuses it too; see the integration tests).
+    await expect(page.getByRole("button", { name: "Mark competent" })).toBeDisabled();
+    await expect(page.getByTestId("step-learn")).toHaveAttribute("data-step-state", "current");
     await expect(page.getByLabel("Skill status")).toHaveValue("not_started");
   });
 
@@ -84,8 +84,26 @@ test.describe("learning and labs", () => {
     await expect(page.getByText("1 of 29 labs")).toBeVisible();
   });
 
+  test("a skill moves through learn, practise and prove from its own buttons", async ({ page }) => {
+    // Earlier tests started a Git skill, so the Learning page offers to continue that one.
+    await page.goto("/learning");
+    await expect(page.getByTestId("up-next")).toContainText("Continue where you left off");
+    await page.goto("/learning/linux-filesystem-permissions");
+    await page.getByRole("button", { name: "Start this skill" }).click();
+    await expect(successToast(page)).toContainText("Learning");
+    await page.getByRole("button", { name: /go to practice/ }).click();
+    await expect(page.getByTestId("step-practise")).toHaveAttribute("data-step-state", "current");
+    await expect(page.getByTestId("step-learn")).toHaveAttribute("data-step-state", "done");
+    await page.getByRole("button", { name: /check myself/ }).click();
+    await expect(page.getByTestId("step-prove")).toHaveAttribute("data-step-state", "current");
+    await page.goto("/learning");
+    // Linux comes before Git on the roadmap, so this is now the skill to continue.
+    await expect(page.getByTestId("up-next")).toContainText("Filesystem, users and permissions");
+  });
+
   test("adding a skill requires a completion criterion", async ({ page }) => {
     await page.goto("/learning");
+    await page.getByText("Customise the roadmap").click();
     const form = page.locator("form").filter({ hasText: "Add skill" });
     await form.getByLabel("Skill name").fill("Ansible playbooks");
     await form.getByLabel(/Completion criteria/).fill("short");

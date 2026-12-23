@@ -9,6 +9,7 @@ import { and, eq } from "drizzle-orm";
 import type { DB } from "@/db/client";
 import * as s from "@/db/schema";
 import { nowIso, today } from "@/lib/dates";
+import { SETUP_KEY } from "@/lib/setup";
 import { dataDir } from "@/server/paths";
 import { LABS_PART_1, type SeedLab } from "./labs-1";
 import { LABS_PART_2 } from "./labs-2";
@@ -43,6 +44,11 @@ function readLocalProfile(): LocalProfile {
 
 export function seedDatabase(db: DB, opts: { onlyIfEmpty?: boolean } = {}): { seeded: boolean } {
   const existing = db.select().from(s.meta).where(eq(s.meta.key, "seed_version")).get();
+  // A database created before the welcome step existed is already set up, so it never sees it.
+  // Checked before the early return below, because opening an existing database stops there.
+  if (existing && !db.select().from(s.meta).where(eq(s.meta.key, SETUP_KEY)).get()) {
+    db.insert(s.meta).values({ key: SETUP_KEY, value: "existing" }).run();
+  }
   if (opts.onlyIfEmpty && existing) return { seeded: false };
   const firstRun = !existing;
   const now = nowIso();
@@ -54,17 +60,18 @@ export function seedDatabase(db: DB, opts: { onlyIfEmpty?: boolean } = {}): { se
       tx.insert(s.profile)
         .values({
           id: 1,
+          // A fresh install knows nothing about its user: the welcome step asks.
           name: local.name ?? "",
-          currentRole: "Associate Systems Engineer",
+          currentRole: "",
           employer: local.employer ?? "",
-          targetRole: "DevOps / Cloud Engineer",
+          targetRole: "",
           location: local.location ?? "",
           primaryCloud: "Azure",
-          secondaryClouds: ["GCP", "AWS"],
+          secondaryClouds: [],
           careerStart: local.careerStart ?? null,
           weeklyStudyHours: local.weeklyStudyHours ?? 8,
           noticePeriodDays: local.noticePeriodDays ?? null,
-          longTermGoal: "Become a highly capable cloud and DevOps engineer with strong engineering fundamentals, eventually reaching a ₹1 Cr package.",
+          longTermGoal: "",
           updatedAt: now,
         })
         .run();
@@ -285,24 +292,6 @@ export function seedDatabase(db: DB, opts: { onlyIfEmpty?: boolean } = {}): { se
       const have = tx.select().from(s.questions).where(eq(s.questions.slug, q.slug)).get();
       if (!have) tx.insert(s.questions).values({ slug: q.slug, ...content, createdAt: now }).run();
       else tx.update(s.questions).set(content).where(eq(s.questions.id, have.id)).run();
-    }
-
-    /* ------------------- first-run career starting point ----------------- */
-    if (firstRun) {
-      const targetLpa = local.targetCtcLpa ?? 10;
-      tx.insert(s.careerGoals)
-        .values([
-          { kind: "goal", area: "role", title: `DevOps / Cloud Engineer offer at ₹${targetLpa}+ LPA`, notes: "Short-term objective. Judge offers on fixed in-hand pay, not headline CTC.", targetDate: local.targetDate ?? null, position: 0, createdAt: now },
-          { kind: "milestone", area: "certification", title: "Pass AZ-104 (Azure Administrator)", position: 1, createdAt: now },
-          { kind: "milestone", area: "career", title: "Three flagship portfolio projects published with evidence", position: 2, createdAt: now },
-          { kind: "milestone", area: "certification", title: "Pass AZ-400 (DevOps Engineer Expert)", position: 3, createdAt: now },
-          { kind: "goal", area: "compensation", title: "Reach a ₹1 Cr package", notes: "Long-term objective.", position: 4, createdAt: now },
-        ])
-        .run();
-      tx.insert(s.compensationRecords).values({ kind: "target", effectiveDate: today(), label: "Short-term target", fixedLpa: targetLpa, createdAt: now }).run();
-      if (local.currentCtcLpa) {
-        tx.insert(s.compensationRecords).values({ kind: "current", effectiveDate: today(), label: local.employer ?? "Current role", fixedLpa: local.currentCtcLpa, createdAt: now }).run();
-      }
     }
 
     tx.insert(s.meta).values({ key: "seed_version", value: SEED_VERSION }).onConflictDoUpdate({ target: s.meta.key, set: { value: SEED_VERSION } }).run();

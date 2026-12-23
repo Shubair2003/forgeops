@@ -263,6 +263,7 @@ describe("career tracker", () => {
 
     expect(() => career.addCompensationRecord({ kind: "current", effectiveDate: today(), label: "", fixedLpa: 0, variableLpa: 0, notes: "" }, db)).toThrow(/positive/);
     career.addCompensationRecord({ kind: "current", effectiveDate: today(), label: "Now", fixedLpa: 4.5, variableLpa: 0, notes: "" }, db);
+    career.addCompensationRecord({ kind: "target", effectiveDate: today(), label: "Target", fixedLpa: 10, variableLpa: 0, notes: "" }, db);
     expect(career.compensationOverview(db)).toMatchObject({ current: { fixedLpa: 4.5 }, target: { fixedLpa: 10 } });
 
     const goal = career.addGoal({ kind: "milestone", area: "certification", title: "Pass CKA", notes: "", targetDate: addDays(today(), 60) }, db);

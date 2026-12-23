@@ -12,6 +12,7 @@ import { pct } from "@/lib/utils";
 import { carryOverAction } from "@/server/actions/plan";
 import { recentActivity } from "@/server/services/activity";
 import { getDashboard } from "@/server/services/dashboard";
+import { isSetupDone } from "@/server/services/setup";
 
 const TILE_ICON = { skills: <GraduationCap size={18} />, labs: <FlaskConical size={18} />, projects: <Hammer size={18} />, interview: <MessagesSquare size={18} /> } as const;
 
@@ -46,6 +47,20 @@ export default async function CommandCentre({ searchParams }: { searchParams: Pr
           </>
         }
       />
+
+      {isSetupDone() ? null : (
+        <Card className="mb-6 border-accent/40 bg-accent-soft/40" data-testid="welcome-card">
+          <CardBody className="flex flex-wrap items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-[15px] font-semibold text-fg">Welcome to ForgeOps</p>
+              <p className="mt-1 max-w-2xl text-[13px] text-fg-muted">Tell ForgeOps where you are starting from: your target role, any certifications you have passed and how much time you have. It takes about a minute, and nothing is assumed until you do.</p>
+            </div>
+            <LinkButton href="/setup" variant="primary">
+              Set up ForgeOps
+            </LinkButton>
+          </CardBody>
+        </Card>
+      )}
 
       <Tabs
         current={tab}

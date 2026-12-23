@@ -174,3 +174,19 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 - The first build stopped on sharp's Mac binary inside the runtime, caught by the check for stray compiled code.
 - Electron 45 downloads its binary on first use rather than at install, so the build fetches it explicitly.
 
+## 1.0.1: nothing assumed on a fresh install, and a guided learning flow (23 Dec 2026)
+
+**Reported.** A fresh install on another laptop showed a certification as passed that its user had never taken. The starter data had been written for one person and pre-filled their progress: a certification marked passed (with no date, which the app refuses everywhere else), a job title, a salary target and career goals. The learning section was also hard to follow.
+
+**Fixed: fresh installs assume nothing.**
+- The starter data now has every certification as planned, no goals, no salary records and an empty profile.
+- A welcome step (`/setup`) asks for name, current and target role, study hours, certifications (Passed needs a date, and not one in the future) and an optional salary goal. The Command Centre shows a welcome card until it is completed or skipped; Settings links back to it.
+- Databases created before this change are marked as set up when opened, so existing users never see the welcome step.
+
+**Fixed: the learning flow.**
+- The Learning page leads with one "Start here" / "Continue where you left off" card for the next skill, then a compact progress card. Areas fold away, opening only where work is under way, and locked skills say what they wait for. "Focus on this area" now explains what it does. Adding skills and areas moved into "Customise the roadmap".
+- Each skill page is three numbered steps, Learn, Practise and Prove it, with the current step highlighted and a button to move on. Previously the page opened with the competency gate and you set a six-option status by hand. Editing tools (status override, checklist, links, prerequisites, details) are in a folded "Edit this skill" section. A "Next on the roadmap" link and a plain "Where this fits" panel replace the prerequisites editor in the sidebar.
+- "Assessment pending" is now "Ready to check". The rules for competency are unchanged.
+
+**Verified:** type check; 155 unit and integration tests (new: fresh-install defaults, welcome-step rules, the existing-database path, next skill); 34 end-to-end tests (new: the guided steps, first run); the packaged Mac app on an empty database (welcome card, nothing passed) and on the real database (no welcome card, 123 applications intact). The first install exposed that opening an existing database skipped the "already set up" marker; it was fixed and given its own test before release.
+

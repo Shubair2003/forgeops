@@ -74,7 +74,8 @@ describe("migrations and seed", () => {
     expect(db.select().from(s.skills).all().every((k) => k.status === "not_started")).toBe(true);
     expect(count(s.labAttempts)).toBe(0);
     expect(count(s.questionProgress)).toBe(0);
-    expect(db.select().from(s.certifications).where(eq(s.certifications.code, "AZ-900")).get()?.status).toBe("passed");
+    // Nothing about the user is assumed: no certification is passed until they say so (with a date).
+    expect(db.select().from(s.certifications).all().map((c) => c.status)).toEqual(["planned", "planned", "planned"]);
   });
 
   it("re-seeding is idempotent and never touches user state", () => {

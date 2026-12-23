@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Download } from "lucide-react";
 import { DataToolsImport } from "@/components/data-tools-wrapper";
 import { ActionButton, ActionForm } from "@/components/ui/action-form";
@@ -26,7 +27,7 @@ export default function SettingsPage() {
       <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Settings" }]} title="Settings" description="Your profile, the optional AI assistant, and your data. Everything is stored in one SQLite file on this machine." />
       <div className="grid gap-6 xl:grid-cols-2">
         <Card id="profile">
-          <CardHeader title="Profile" description="Used to personalise priorities and the weekly study target. Change it whenever your situation changes." />
+          <CardHeader title="Profile" description="Used to personalise priorities and the weekly study target. Change it whenever your situation changes." actions={<Link href="/setup" className="link text-[12.5px]">Open the welcome questions</Link>} />
           <CardBody>
             <ActionForm action={updateProfileAction} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
