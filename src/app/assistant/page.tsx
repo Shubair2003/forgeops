@@ -3,14 +3,14 @@ import { Callout, LinkButton, PageHeader } from "@/components/ui/primitives";
 import { getAiStatus } from "@/server/ai/service";
 import { TASKS } from "@/server/ai/tasks";
 
-export const metadata = { title: "Assistant" };
+export const metadata = { title: "AI assistant" };
 
 export default function AssistantPage() {
   const s = getAiStatus();
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Assistant" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Assistant" }]}
         title="AI career assistant"
         description="Optional. It explains concepts and errors, writes exercises and interview questions, analyses job descriptions and reviews your documentation, using your ForgeOps data as context."
         actions={<LinkButton href="/settings#ai">AI settings</LinkButton>}

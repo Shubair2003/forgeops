@@ -28,7 +28,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Settings" }]} title="Settings" description="Your profile, the optional AI assistant, and your data. Everything is stored in one SQLite file on this machine." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Settings" }]} title="Settings" description="Your profile, the optional AI assistant, and your data. Everything is stored in one SQLite file on this machine." />
       <Card id="appearance" className="mb-6">
         <CardBody className="flex flex-wrap items-center justify-between gap-3">
           <div>

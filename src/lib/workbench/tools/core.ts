@@ -27,8 +27,10 @@ export type SimpleTool = {
   inputLabel?: string;
   sample?: string;
   options?: OptionDef[];
-  /** Highlight language of the result, for the copy and download name. */
+  /** Kind of result, used for the download's file name when there is no filename. */
   output?: "text" | "yaml" | "json";
+  /** Name the result is saved as. */
+  filename?: string;
   /** Shown under the tool: limits and what to double-check. */
   note?: string;
   run: (input: string, opts: Opts) => string | Promise<string>;

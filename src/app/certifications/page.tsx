@@ -13,7 +13,7 @@ export default function CertificationsPage() {
   const certs = listCertifications();
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Certifications" }]} title="Certifications" description="Each exam is broken into its domains, and each domain is mapped to roadmap skills. Coverage rises only as those skills become competent." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Certifications" }]} title="Certifications" description="Each exam is broken into its domains, and each domain is mapped to roadmap skills. Coverage rises only as those skills become competent." />
       <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         {certs.map((c) => (
           <Card key={c.id}>

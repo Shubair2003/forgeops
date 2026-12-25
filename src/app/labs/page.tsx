@@ -24,7 +24,7 @@ export default async function LabsPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Labs" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Labs" }]}
         title="Hands-on labs"
         description="Step-by-step practice with a validation checklist. You run every command yourself: ForgeOps never executes anything or creates cloud resources."
         actions={

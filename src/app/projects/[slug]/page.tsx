@@ -94,7 +94,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Projects", href: "/projects" }, { label: p.title }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: p.title }]}
         title={p.title}
         description={p.summary}
         actions={

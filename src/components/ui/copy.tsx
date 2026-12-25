@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -27,14 +27,40 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
   );
 }
 
-/** Monospace block with a copy button. Used for commands, YAML and generated files. */
-export function CodeBlock({ code, className, label }: { code: string; className?: string; label?: string }) {
+/** Save text as a file. The desktop app asks where to save it, starting in Downloads. */
+export function DownloadButton({ text, filename, className }: { text: string; filename: string; className?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+        const a = Object.assign(document.createElement("a"), { href: url, download: filename.replace(/[^\w.-]+/g, "-") });
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }}
+      className={cn("inline-flex h-6 items-center gap-1 rounded border border-border bg-surface-2 px-1.5 text-[11px] text-fg-muted hover:text-fg", className)}
+      aria-label={`Download ${filename}`}
+      title={`Save as ${filename}`}
+    >
+      <Download size={12} />
+      Download
+    </button>
+  );
+}
+
+/** Monospace block with Copy (and Download, given a file name). Used for commands, YAML and generated files. */
+export function CodeBlock({ code, className, label, filename }: { code: string; className?: string; label?: string; filename?: string }) {
   return (
     <div className={cn("group relative", className)}>
-      <pre className="overflow-x-auto rounded-md border border-border bg-bg p-3 pr-16 font-mono text-[12px] leading-relaxed text-fg">
+      <pre className={cn("overflow-x-auto rounded-md border border-border bg-bg p-3 font-mono text-[12px] leading-relaxed text-fg", filename ? "pr-40" : "pr-16")}>
         <code>{code}</code>
       </pre>
-      <CopyButton text={code} label={label ?? "Copy"} className="absolute right-2 top-2" />
+      <div className="absolute right-2 top-2 flex gap-1">
+        <CopyButton text={code} label={label ?? "Copy"} />
+        {filename ? <DownloadButton text={code} filename={filename} /> : null}
+      </div>
     </div>
   );
 }

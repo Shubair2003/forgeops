@@ -81,6 +81,7 @@ spec:
 
 export const deploymentTool: SimpleTool = {
   input: "none",
+  filename: "deployment.yaml",
   output: "yaml",
   options: [
     { key: "name", label: "Name", type: "text", default: "web" },
@@ -122,6 +123,7 @@ spec:
 
 export const ingressTool: SimpleTool = {
   input: "none",
+  filename: "ingress.yaml",
   output: "yaml",
   options: [
     { key: "name", label: "Name", type: "text", default: "web" },
@@ -161,6 +163,7 @@ export function makeSecret(input: string, o: { mode: string; name: string; names
 
 export const secretTool: SimpleTool = {
   input: "text",
+  filename: "secret.yaml",
   inputLabel: "KEY=value lines, or a Secret to read",
   output: "yaml",
   sample: "DB_USER=demo\nDB_PASS=sample-pass",

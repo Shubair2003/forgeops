@@ -74,7 +74,7 @@ Run on 16 November 2026, macOS 27 (arm64), Node 26.12, Chrome stable.
 |---|---|
 | `npm run typecheck` | Passed, no errors |
 | `npm test` | **215 passed**, 14 files (new: hostile inputs, file detection, 31 tests for the 22 new tools) |
-| `npm run test:e2e` | **42 passed** (new: search, paste-to-check, stars, YAML bomb, skill ↔ tool links, generators, filter) |
+| `npm run test:e2e` | **42 passed** (new: search, paste-to-check, stars, YAML bomb, skill ↔ tool links, generators, filter; Home and Job search redesign) |
 | Browser, desktop and phone width | Search, paste-to-check, stars and all 22 new tools work on their samples; regex time limit stops `(a+)+$` without freezing the page |
 
 ### Version 1.0.2 (23 December 2026)

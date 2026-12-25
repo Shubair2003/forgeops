@@ -56,9 +56,9 @@ test.describe("career tracker", () => {
     await expect(successToast(page)).toContainText("Interview stage added");
     await expect(page.getByText("Interview", { exact: true }).first()).toBeVisible();
 
-    // The interview now leads the Command Centre priorities and appears under deadlines.
+    // The interview is now the next step on the Home page, and appears under deadlines.
     await page.goto("/");
-    await expect(page.locator('[data-priority="interview"]').first()).toContainText("Prepare for Technical round 1 at Northwind Cloud");
+    await expect(page.getByTestId("next-step")).toContainText("Prepare for Technical round 1 at Northwind Cloud");
     await expect(page.getByText("Technical round 1: Northwind Cloud")).toBeVisible();
     await page.goto("/career");
     await expect(page.getByText("1 of 1 reached interview")).toBeVisible();

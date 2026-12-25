@@ -54,7 +54,7 @@ Every skill has the same three steps, and the page highlights the one you are on
     <td width="50%"><img src="docs/images/lab-dark.png" alt="A hands-on lab with numbered steps and validation checks"><br><sub><b>A lab</b>: steps, expected results and checks</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/command-centre-dark.png" alt="The Command Centre with progress measures and today's priorities"><br><sub><b>Command Centre</b>: where you stand and what to do today</sub></td>
+    <td width="50%"><img src="docs/images/command-centre-dark.png" alt="The Home page: your next step, quick actions and progress"><br><sub><b>Home</b>: your next step, quick actions and progress</sub></td>
     <td width="50%"><img src="docs/images/workbench-dark.png" alt="The Dockerfile checker listing problems in a sample Dockerfile"><br><sub><b>Workbench</b>: the Dockerfile checker on a sample</sub></td>
   </tr>
 </table>

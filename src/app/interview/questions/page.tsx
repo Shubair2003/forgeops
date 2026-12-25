@@ -85,7 +85,7 @@ export default async function QuestionsPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: "Question bank" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: "Question bank" }]}
         title="Question bank"
         description={`${questions.length} ${questions.length === 1 ? "question" : "questions"}${filtered ? " match the filters" : ""}. Add the questions you are actually asked in interviews: they are the most valuable ones here.`}
         actions={

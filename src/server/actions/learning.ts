@@ -24,7 +24,7 @@ export async function setCriterionAction(_: State, fd: FormData): Promise<Action
     const done = bool(fd, "done");
     const r = learning.setCriterion(idOf(fd), done, undefined);
     if (r.demoted) return ok("Criterion reopened. The skill has moved to Needs revision, because it no longer meets every criterion.");
-    if (done && r.allDone) return ok("All criteria met. Check the competency gate for what is left.");
+    if (done && r.allDone) return ok("Every checklist item is ticked. See “What is needed to finish” for anything left.");
     return ok(done ? "Criterion met." : "Criterion reopened.");
   });
 }
@@ -171,7 +171,7 @@ export async function setFocusAreaAction(_: State, fd: FormData): Promise<Action
     void _id;
     void _u;
     updateProfile({ ...current, focusCategoryId: optionalId(fd, "categoryId") });
-    return ok("Focus area updated. The Command Centre will suggest skills from it first.");
+    return ok("Focus area updated. Your next step on the Home page will suggest skills from it first.");
   });
 }
 

@@ -38,7 +38,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   const initial = Object.fromEntries(loaded.answers.map((a) => [a.questionId, { result: a.result, selectedIndex: a.selectedIndex, answerText: a.answerText, rubricHits: a.rubricHits }]));
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: loaded.attempt.title }]} title={loaded.attempt.title} description="Answer first, then check. Every answer reschedules the question for review." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: loaded.attempt.title }]} title={loaded.attempt.title} description="Answer first, then check. Every answer reschedules the question for review." />
       <SessionRunner attemptId={id} mode={loaded.attempt.mode} timeLimitSec={loaded.attempt.timeLimitSec} startedAt={loaded.attempt.startedAt} questions={questions} initial={initial} />
     </>
   );

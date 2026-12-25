@@ -89,6 +89,7 @@ export function dockerRunToCompose(command: string): string {
 
 export const dockerRunTool: SimpleTool = {
   input: "text",
+  filename: "compose.yaml",
   inputLabel: "docker run command",
   output: "yaml",
   sample: "docker run -d --name web -p 8080:80 -v data:/usr/share/nginx/html -e TZ=Asia/Kolkata --restart unless-stopped nginx:1.27",

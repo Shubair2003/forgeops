@@ -28,7 +28,7 @@ export default function SetupPage() {
 
       <ActionForm action={completeSetupAction} className="space-y-6">
         <Card>
-          <CardHeader title="About you" description="Shown on the Command Centre. It never leaves this computer." />
+          <CardHeader title="About you" description="Shown on the Home page. It never leaves this computer." />
           <CardBody className="grid gap-4 sm:grid-cols-2">
             <Field label="Your name" hint="optional">
               <Input name="name" defaultValue={p.name} autoComplete="name" />
@@ -79,7 +79,7 @@ export default function SetupPage() {
         </Card>
 
         <Card>
-          <CardHeader title="Goal" description="Optional. If you set a salary, it becomes your target on the Compensation page." />
+          <CardHeader title="Goal" description="Optional. If you set a salary, it becomes your target on the Pay and offers page." />
           <CardBody className="grid gap-4 sm:grid-cols-2">
             <Field label="Target salary" hint="LPA, optional">
               <Input name="targetLpa" type="number" min={0} step={0.5} placeholder="For example: 8" />

@@ -28,7 +28,7 @@ export default async function LabPage({ params }: { params: Promise<{ slug: stri
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Labs", href: "/labs" }, { label: lab.title }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Labs", href: "/labs" }, { label: lab.title }]}
         title={lab.title}
         description={lab.summary}
         actions={

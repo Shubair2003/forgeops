@@ -15,6 +15,13 @@ Downloads are on the [Releases page](https://github.com/Shubair2003/forgeops/rel
   - *Job change calculators:* old or new tax regime, EPF balance, gratuity, and last working day after notice. These are also linked from the Compensation page.
 - **Tools are linked to skills.** Each skill's Practise step lists the Workbench tools for it (the permissions skill offers the chmod calculator, for example), and each tool links back to its skills.
 - The Workbench page is split into sections, with a filter box.
+- **Easier to find your way, after a side-by-side comparison with Fernbox:**
+  - **Home** (was the Command Centre) leads with one *next step* and a Start button, then goal-shaped quick actions ("Practise interview questions", "Add a job application", "Check a file"…), then your progress. The empty chart waits until there are three days of data.
+  - **A simpler sidebar:** 11 links instead of 20. The Planner is now Home's *Today's plan* tab, with previous and next day; old Planner links still work. The seven Career pages are one *Job search* entry with tabs.
+  - **Tools show something straight away:** each tool opens with its sample filled in and the result showing, and checkers check their sample on arrival. *Clear* empties it.
+  - **Download** next to Copy on every result, for example `deployment.yaml`, `compose.yaml` or `main.tf`.
+  - **More tools like this** at the bottom of each tool page.
+  - **Plain names:** Home, Job search, Job description check, Pay and offers, AI assistant, Today's plan, Progress charts. "Competency gate" wording is gone from messages.
 - **Secrets are caught by their shape.** All five checkers now spot AWS keys, Azure storage keys and SAS links, GitHub, GitLab, Slack, Stripe, Google and npm tokens, bearer tokens, private keys and passwords in links or connection strings, even when the setting has an innocent name.
 - **Fixes from a safety pass:**
   - A "YAML bomb" (aliases nested to use huge amounts of memory) made the Compose and Kubernetes checkers fail. It is now reported as a problem.

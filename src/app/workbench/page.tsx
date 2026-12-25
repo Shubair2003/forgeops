@@ -13,7 +13,7 @@ export default async function WorkbenchPage() {
   ] as const;
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Workbench" }]} title="DevOps workbench" description="Everyday utilities that run on this machine. Checkers read what you paste and never build, apply or execute it. Each result says whether a real tool or ForgeOps' own static analysis produced it." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Workbench" }]} title="DevOps workbench" description="Everyday utilities that run on this machine. Checkers read what you paste and never build, apply or execute it. Each result says whether a real tool or ForgeOps' own static analysis produced it." />
       <div className="mb-6 flex flex-wrap items-center gap-2 text-[12.5px] text-fg-muted" data-testid="detected-tools">
         Real tools detected on this machine:
         {detected.map(([name, version]) => (

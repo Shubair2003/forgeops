@@ -21,6 +21,13 @@ const EXTRA_PAGES = [
   { href: "/interview/start?mode=mock", label: "Start a mock interview", words: "mock interview practice timed" },
   { href: "/interview/start?mode=review", label: "Review due questions", words: "revision spaced repetition due" },
   { href: "/settings#appearance", label: "Appearance: light or dark", words: "theme dark light mode system" },
+  { href: "/?tab=today", label: "Today’s plan", words: "planner plan day schedule priorities weekly objectives" },
+  { href: "/career/applications", label: "Applications", words: "jobs applied tracker pipeline" },
+  { href: "/career/companies", label: "Companies", words: "employers target companies" },
+  { href: "/career/jd", label: "Job description check", words: "jd analyser gap analysis job post" },
+  { href: "/career/resume", label: "Resume", words: "cv versions bullets" },
+  { href: "/career/compensation", label: "Pay and offers", words: "compensation salary ctc offer in-hand" },
+  { href: "/career/goals", label: "Goals", words: "targets milestones" },
 ];
 
 function norm(s: string): string {

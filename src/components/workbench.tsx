@@ -80,8 +80,9 @@ export function Findings({ result }: { result: CheckResponse }) {
 }
 
 /** Paste, check, read findings. Used by the YAML, Dockerfile, Compose, Kubernetes and Terraform tools. */
-export function Checker({ tool, sample, label, outputLabel, options }: { tool: string; sample: string; label: string; outputLabel?: string; options?: "yaml" }) {
+export function Checker({ tool, sample, label, outputLabel, options, downloadName }: { tool: string; sample: string; label: string; outputLabel?: string; options?: "yaml"; downloadName?: string }) {
   const [text, setText] = useState("");
+  const [showingSample, setShowingSample] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<CheckResponse | null>(null);
@@ -90,18 +91,22 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
   const [dragging, setDragging] = useState(false);
 
   // Text handed over from the Workbench page's paste box: fill it in and check it straight away.
+  // Otherwise open with the sample already checked, so the result shows what the checker does.
   useEffect(() => {
+    let handed: string | null = null;
     try {
       const raw = sessionStorage.getItem(HANDOFF_KEY);
-      if (!raw) return;
-      const h = JSON.parse(raw) as { tool?: string; text?: string };
-      if (h.tool !== tool || typeof h.text !== "string") return;
-      sessionStorage.removeItem(HANDOFF_KEY);
-      setText(h.text);
-      void run(h.text);
+      const h = raw ? (JSON.parse(raw) as { tool?: string; text?: string }) : null;
+      if (h && h.tool === tool && typeof h.text === "string") {
+        sessionStorage.removeItem(HANDOFF_KEY);
+        handed = h.text;
+      }
     } catch {
       /* storage blocked: nothing was handed over */
     }
+    setText(handed ?? sample);
+    setShowingSample(handed === null);
+    void run(handed ?? sample);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
   }, []);
 
@@ -132,11 +137,25 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
   return (
     <div className="grid gap-6 xl:grid-cols-2">
       <Card>
-        <CardHeader title={label} actions={<Button size="sm" variant="ghost" onClick={() => setText(sample)}>Load a sample with problems</Button>} />
+        <CardHeader
+          title={label}
+          actions={
+            <span className="flex gap-1">
+              <Button size="sm" variant="ghost" onClick={() => (setText(sample), setShowingSample(true), void run(sample))}>
+                Load a sample with problems
+              </Button>
+              {text ? (
+                <Button size="sm" variant="ghost" onClick={() => (setText(""), setResult(null), setShowingSample(false))}>
+                  Clear
+                </Button>
+              ) : null}
+            </span>
+          }
+        />
         <CardBody>
           <Textarea
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => (setText(e.target.value), setShowingSample(false))}
             onDragOver={(e) => {
               e.preventDefault();
               setDragging(true);
@@ -149,6 +168,7 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
             className={`font-mono text-[12.5px] leading-relaxed ${dragging ? "border-accent ring-2 ring-accent-soft" : ""}`}
             placeholder="Paste here, or drop a file"
           />
+          {showingSample ? <p className="mt-1.5 text-[12px] text-fg-muted">A sample with problems is shown and checked. Replace it with your own file.</p> : null}
           <div className="mt-3 flex flex-wrap items-end gap-3">
             {options === "yaml" ? (
               <>
@@ -198,7 +218,7 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
           <Card>
             <CardHeader title={outputLabel ?? "Formatted output"} />
             <CardBody>
-              <CodeBlock code={result.output} />
+              <CodeBlock code={result.output} filename={downloadName ?? (options === "yaml" ? (output === "json" ? "converted.json" : "formatted.yaml") : undefined)} />
             </CardBody>
           </Card>
         ) : null}
@@ -265,7 +285,7 @@ export function Generator({ tool, fields, defaults, initial, filename }: { tool:
         <Card>
           <CardHeader title={filename} />
           <CardBody>
-            <CodeBlock code={output} />
+            <CodeBlock code={output} filename={filename.split("/").pop()} />
           </CardBody>
         </Card>
       </div>

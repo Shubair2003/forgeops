@@ -67,7 +67,7 @@ export default async function LearningPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Learning" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Learning" }]}
         title="Learning"
         description="Work through the roadmap one skill at a time. Every skill has the same three steps: learn it, practise it hands-on, then prove it with a short checklist and quiz."
         context={selected?.name}

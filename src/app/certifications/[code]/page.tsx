@@ -23,7 +23,7 @@ export default async function CertificationPage({ params }: { params: Promise<{ 
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Certifications", href: "/certifications" }, { label: c.code }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Certifications", href: "/certifications" }, { label: c.code }]}
         title={`${c.code}: ${c.name}`}
         description={`${c.provider} certification`}
         context={c.examDate && c.status !== "passed" ? `Exam ${formatDate(c.examDate)} (${relativeDay(c.examDate)})` : undefined}

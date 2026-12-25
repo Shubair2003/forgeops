@@ -91,7 +91,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Learning", href: "/learning" }, { label: d.category.name, href: `/learning#${d.category.slug}` }, { label: skill.name }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Learning", href: "/learning" }, { label: d.category.name, href: `/learning#${d.category.slug}` }, { label: skill.name }]}
         title={skill.name}
         description={skill.description}
         context={`${d.category.name} · ${titleCase(skill.level)}`}

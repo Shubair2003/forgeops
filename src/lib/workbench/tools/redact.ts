@@ -41,6 +41,7 @@ export function redactSecrets(input: string, opts: { emails?: boolean; ips?: boo
 
 export const redactTool: SimpleTool = {
   input: "text",
+  filename: "cleaned.txt",
   inputLabel: "Log, config or command",
   sample:
     "2026-12-24 10:00:01 connecting to postgres://app:s3cretpw@db.internal:5432/orders\nexport AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\nDB_PASSWORD=sample-pass-123\nStorage: DefaultEndpointsProtocol=https;AccountName=acct;AccountKey=Zm9vYmFyYmF6cXV4Zm9vYmFy==\ncurl -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.c2lnbmF0dXJlLXNhbXBsZQ' https://api.example.com\nrequest from alice@example.com at 203.0.113.7",

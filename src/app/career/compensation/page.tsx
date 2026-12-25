@@ -11,7 +11,7 @@ import { formatLpa } from "@/lib/utils";
 import { addCompensationAction, deleteCompensationAction } from "@/server/actions/career";
 import { compensationOverview } from "@/server/services/career";
 
-export const metadata = { title: "Compensation" };
+export const metadata = { title: "Pay and offers" };
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
@@ -22,7 +22,7 @@ export default function CompensationPage() {
   const best = c.offers.length ? Math.max(...c.offers.map((o) => o.fixedLpa)) : null;
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Compensation" }]} title="Compensation" description="Current, target and offered pay in one place. Judge an offer by its fixed in-hand pay, not the headline CTC." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Job search", href: "/career" }, { label: "Pay and offers" }]} title="Pay and offers" description="Current, target and offered pay in one place. Judge an offer by its fixed in-hand pay, not the headline CTC." />
       <nav aria-label="Job change calculators" className="-mt-3 mb-6 flex flex-wrap items-center gap-2 text-[12.5px] text-fg-muted" data-testid="career-calculators">
         Calculators:
         {TOOLS.filter((t) => t.group === "career").map((t) => (

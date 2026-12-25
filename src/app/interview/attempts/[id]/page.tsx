@@ -25,7 +25,7 @@ export default async function AttemptPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: "Results" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Interview prep", href: "/interview" }, { label: "Results" }]}
         title={attempt.title}
         description={`Finished ${formatDate(attempt.finishedAt.slice(0, 10))} in ${minutes} min`}
         actions={

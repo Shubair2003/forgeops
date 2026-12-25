@@ -129,7 +129,7 @@ export function buildPriorities(s: Snapshot): Priority[] {
       key: `skill:${sk.slug}`,
       kind: "learn",
       title: `Continue: ${sk.name}`,
-      reason: sk.nextCriterion ? `Next criterion (${sk.criteriaDone}/${sk.criteriaTotal} met): ${sk.nextCriterion}` : "All criteria are ticked. Check the competency gate.",
+      reason: sk.nextCriterion ? `Next on its checklist (${sk.criteriaDone} of ${sk.criteriaTotal} done): ${sk.nextCriterion}` : "Every checklist item is ticked. Finish it on the skill page.",
       href: `/learning/${sk.slug}`,
       score: 60,
       minutes: 45,

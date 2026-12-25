@@ -1,4 +1,4 @@
-import { Activity, Award, BarChart3, CalendarCheck, FlaskConical, GraduationCap, Hammer, LayoutDashboard, MessagesSquare, Target } from "lucide-react";
+import { Activity, ArrowRight, Award, BarChart3, CalendarCheck, FlaskConical, GraduationCap, Hammer, LayoutDashboard, MessagesSquare, Send, Target, Wrench } from "lucide-react";
 import Link from "next/link";
 import { BarChartSimple, TrendChart } from "@/components/charts";
 import { ActivityFeed, SkillStatusBadge } from "@/components/common";
@@ -6,46 +6,50 @@ import { PlanList, PriorityList, WeeklyObjectives } from "@/components/plan";
 import { ActionButton } from "@/components/ui/action-form";
 import { Badge, Card, CardBody, CardHeader, EmptyState, LinkButton, PageHeader, ProgressBar, ScoreTile, Tabs } from "@/components/ui/primitives";
 import { SKILL_STATUSES } from "@/db/schema";
-import { formatDate, relativeDay, today } from "@/lib/dates";
+import { addDays, formatDate, isValidDate, relativeDay, today } from "@/lib/dates";
 import { CERT_STATUS_LABEL, CERT_STATUS_TONE, PROJECT_STATUS_LABEL, PROJECT_STATUS_TONE, SKILL_STATUS_LABEL } from "@/lib/labels";
 import { pct } from "@/lib/utils";
 import { carryOverAction } from "@/server/actions/plan";
 import { recentActivity } from "@/server/services/activity";
 import { getDashboard } from "@/server/services/dashboard";
+import { nextUp } from "@/server/services/learning";
+import { getPlan, planHistory } from "@/server/services/plan";
 import { isSetupDone } from "@/server/services/setup";
 
 const TILE_ICON = { skills: <GraduationCap size={18} />, labs: <FlaskConical size={18} />, projects: <Hammer size={18} />, interview: <MessagesSquare size={18} /> } as const;
 
-export default async function CommandCentre({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const tab = (await searchParams).tab ?? "overview";
+export default async function Home({ searchParams }: { searchParams: Promise<{ tab?: string; date?: string }> }) {
+  const sp = await searchParams;
+  const tab = sp.tab ?? "overview";
   const d = getDashboard();
   const now = today();
-  const planned = new Set(d.plan.map((p) => p.refKey).filter(Boolean));
+  // The Today tab is also the day planner: ?date= shows another day.
+  const day = tab === "today" && isValidDate(sp.date) ? sp.date : now;
+  const dayPlan = day === now ? d.plan : getPlan(day);
+  const planned = new Set(dayPlan.map((p) => p.refKey).filter(Boolean));
   const studyPct = pct(d.week.studyMinutes, d.week.targetMinutes);
   const trend = d.history.map((h) => ({ ...h, day: formatDate(h.date).replace(/ \d{4}$/, "") }));
+  const next = d.priorities[0];
+  const nextSkill = nextUp(d.roadmap, d.profile.focusCategoryId);
+  const quick = [
+    nextSkill ? { href: `/learning/${nextSkill.skill.slug}`, label: `${nextSkill.kind === "continue" ? "Continue" : "Start"}: ${nextSkill.skill.name}`, icon: <GraduationCap size={14} /> } : null,
+    d.readiness.due > 0
+      ? { href: "/interview/start?mode=review", label: `Review ${d.readiness.due} due ${d.readiness.due === 1 ? "question" : "questions"}`, icon: <MessagesSquare size={14} /> }
+      : { href: "/interview/start", label: "Practise interview questions", icon: <MessagesSquare size={14} /> },
+    { href: "/labs", label: "Do a hands-on lab", icon: <FlaskConical size={14} /> },
+    { href: "/career/applications#add", label: "Add a job application", icon: <Send size={14} /> },
+    { href: "/workbench", label: "Check a file", icon: <Wrench size={14} /> },
+    { href: "/?tab=today", label: "Plan today", icon: <CalendarCheck size={14} /> },
+  ]
+    .filter((x) => x !== null)
+    .filter((x) => x.href !== next?.href); // no need to repeat the next step
 
   return (
     <>
       <PageHeader
-        title="Command Centre"
-        description="Where you stand, measured from completed work, and what to do next."
+        title="Home"
+        description="What to do next, and where you stand. Everything here is counted from work you've finished."
         context={`${d.profile.targetRole || "Target role not set"} · ${d.profile.primaryCloud}-first${d.profile.name ? ` · ${d.profile.name}` : ""}`}
-        actions={
-          <>
-            <LinkButton href="/?tab=today">
-              <CalendarCheck size={14} /> Plan today
-            </LinkButton>
-            {d.readiness.due > 0 ? (
-              <LinkButton href="/interview/start?mode=review" variant="primary">
-                Review {d.readiness.due} due
-              </LinkButton>
-            ) : (
-              <LinkButton href="/interview" variant="primary">
-                Practise questions
-              </LinkButton>
-            )}
-          </>
-        }
       />
 
       {isSetupDone() ? null : (
@@ -66,16 +70,48 @@ export default async function CommandCentre({ searchParams }: { searchParams: Pr
         current={tab}
         tabs={[
           { key: "overview", label: "Overview", href: "/", icon: <LayoutDashboard size={15} /> },
-          { key: "today", label: "Today", href: "/?tab=today", icon: <CalendarCheck size={15} />, count: d.plan.filter((p) => !p.done).length || undefined },
-          { key: "analytics", label: "Analytics", href: "/?tab=analytics", icon: <BarChart3 size={15} /> },
+          { key: "today", label: "Today’s plan", href: "/?tab=today", icon: <CalendarCheck size={15} />, count: d.plan.filter((p) => !p.done).length || undefined },
+          { key: "analytics", label: "Progress charts", href: "/?tab=analytics", icon: <BarChart3 size={15} /> },
           { key: "activity", label: "Activity", href: "/?tab=activity", icon: <Activity size={15} /> },
         ]}
       />
 
       {tab === "overview" ? (
         <div className="space-y-6">
+          <Card className="border-accent/40" data-testid="next-step">
+            <CardBody className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="min-w-0 flex-1 basis-80">
+                <p className="text-[12px] font-medium uppercase tracking-wide text-accent">Your next step</p>
+                {next ? (
+                  <>
+                    <h2 className="mt-1 text-[19px] font-semibold leading-snug text-fg">{next.title}</h2>
+                    <p className="mt-1 text-[13px] text-fg-muted">
+                      {next.reason.replace(/`/g, "")} <span className="text-fg-faint">· about {next.minutes} min</span>
+                    </p>
+                  </>
+                ) : (
+                  <h2 className="mt-1 text-[17px] font-semibold text-fg">Nothing urgent. Pick something below.</h2>
+                )}
+              </div>
+              {next ? (
+                <LinkButton href={next.href} variant="primary">
+                  Start <ArrowRight size={14} />
+                </LinkButton>
+              ) : null}
+            </CardBody>
+          </Card>
+
+          <nav aria-label="Quick actions" className="flex flex-wrap gap-2" data-testid="quick-actions">
+            {quick.map((q) => (
+              <Link key={q.href} href={q.href} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-[13px] text-fg hover:border-accent hover:text-fg">
+                <span className="text-accent">{q.icon}</span>
+                {q.label}
+              </Link>
+            ))}
+          </nav>
+
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <ScoreTile icon={<Target size={18} />} label="Overall readiness" value={d.progress.overall} max={100} caption="Average of the four measures" title="The plain average of the four measures to the right. Each is counted from completed, checkable work." />
+            <ScoreTile icon={<Target size={18} />} label="Overall" value={d.progress.overall} max={100} caption="Average of the four measures" title="The plain average of the four measures to the right. Each is counted from completed, checkable work." />
             {d.progress.components.map((c) => (
               <ScoreTile key={c.key} icon={TILE_ICON[c.key as keyof typeof TILE_ICON]} label={c.label} value={c.value} max={c.max} href={c.href} caption={`${c.value} of ${c.max} ${c.unit}`} title={c.how} />
             ))}
@@ -83,14 +119,15 @@ export default async function CommandCentre({ searchParams }: { searchParams: Pr
 
           <div className="grid gap-6 xl:grid-cols-3">
             <Card className="xl:col-span-2">
-              <CardHeader title="Progress over time" description="Measured readiness on each day you opened ForgeOps" figure={d.history.length} figureLabel={d.history.length === 1 ? "day tracked" : "days tracked"} />
+              <CardHeader title="After that" description="The next most useful things, each with the reason" actions={<Link href="/?tab=today" className="text-[12px] text-accent hover:underline">Plan your day</Link>} />
               <CardBody>
-                {d.history.length < 2 ? (
-                  <div className="flex h-[260px] flex-col items-center justify-center rounded-lg border border-dashed border-border text-center">
-                    <p className="text-[13px] font-medium text-fg">The trend starts today</p>
-                    <p className="mt-1 max-w-sm text-[12.5px] text-fg-muted">One point is recorded per day from your real progress. Come back tomorrow and a line will start to form. Nothing here is estimated.</p>
-                  </div>
-                ) : (
+                <PriorityList priorities={d.priorities.slice(1, 6)} date={now} planned={planned} />
+              </CardBody>
+            </Card>
+            {d.history.length >= 3 ? (
+              <Card>
+                <CardHeader title="Progress over time" description="One point for each day you opened ForgeOps" figure={d.history.length} figureLabel="days tracked" />
+                <CardBody>
                   <TrendChart
                     data={trend}
                     xKey="day"
@@ -101,16 +138,16 @@ export default async function CommandCentre({ searchParams }: { searchParams: Pr
                       { key: "interview", label: "Interview", color: "var(--series-4)" },
                     ]}
                   />
-                )}
-              </CardBody>
-            </Card>
-
-            <Card>
-              <CardHeader title="Today's priorities" description="Chosen from open work, with the reason for each" actions={<Link href="/?tab=today" className="text-[12px] text-accent hover:underline">All</Link>} />
-              <CardBody>
-                <PriorityList priorities={d.priorities.slice(0, 5)} date={now} planned={planned} />
-              </CardBody>
-            </Card>
+                </CardBody>
+              </Card>
+            ) : (
+              <Card>
+                <CardHeader title="Progress over time" />
+                <CardBody>
+                  <p className="text-[13px] text-fg-muted">A chart appears here after three days of use. One point is recorded each day from your real progress; nothing is estimated.</p>
+                </CardBody>
+              </Card>
+            )}
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
@@ -255,28 +292,49 @@ export default async function CommandCentre({ searchParams }: { searchParams: Pr
       ) : null}
 
       {tab === "today" ? (
-        <div className="grid gap-6 xl:grid-cols-2">
-          <Card>
-            <CardHeader title={`Plan for ${formatDate(now)}`} description={`${d.plan.filter((p) => p.done).length} of ${d.plan.length} done`} actions={<ActionButton action={carryOverAction} variant="ghost">Carry over unfinished</ActionButton>} />
-            <CardBody>
-              <PlanList items={d.plan} date={now} />
-              <p className="mt-4 text-[12px] text-fg-faint">
-                Plan other days and review past days in the <Link href="/plan" className="link">Planner</Link>.
-              </p>
-            </CardBody>
-          </Card>
-          <Card>
-            <CardHeader title="Suggested priorities" description="Ranked by urgency. Each one points at real open work." figure={d.priorities.length} figureLabel="open" />
-            <CardBody>
-              <PriorityList priorities={d.priorities.slice(0, 12)} date={now} planned={planned} />
-            </CardBody>
-          </Card>
-          <Card className="xl:col-span-2">
-            <CardHeader title="Weekly objectives" description={`Week of ${formatDate(d.week.weekStart)} · ${d.week.studyMinutes} of ${d.week.targetMinutes} study minutes logged`} />
-            <CardBody>
-              <WeeklyObjectives items={d.weekly} week={d.week.weekStart} />
-            </CardBody>
-          </Card>
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center gap-2 text-[12.5px]" data-testid="day-nav">
+            <Link href={`/?tab=today&date=${addDays(day, -1)}`} className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-fg-muted hover:text-fg">
+              ← Previous day
+            </Link>
+            <Link href="/?tab=today" className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-fg-muted hover:text-fg">
+              Today
+            </Link>
+            <Link href={`/?tab=today&date=${addDays(day, 1)}`} className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-fg-muted hover:text-fg">
+              Next day →
+            </Link>
+          </div>
+          <div className="grid gap-6 xl:grid-cols-2">
+            <Card>
+              <CardHeader title={day === now ? `Plan for today, ${formatDate(now)}` : `Plan for ${formatDate(day)}`} description={`${dayPlan.filter((p) => p.done).length} of ${dayPlan.length} done`} actions={day === now ? <ActionButton action={carryOverAction} variant="ghost">Carry over unfinished</ActionButton> : null} />
+              <CardBody>
+                <PlanList items={dayPlan} date={day} />
+              </CardBody>
+            </Card>
+            <Card>
+              <CardHeader title="Suggested priorities" description="Ranked by urgency. Each one points at real open work." figure={d.priorities.length} figureLabel="open" />
+              <CardBody>
+                <PriorityList priorities={d.priorities.slice(0, 12)} date={day} planned={planned} />
+              </CardBody>
+            </Card>
+            <Card>
+              <CardHeader title="Weekly objectives" description={`Week of ${formatDate(d.week.weekStart)} · ${d.week.studyMinutes} of ${d.week.targetMinutes} study minutes logged`} />
+              <CardBody>
+                <WeeklyObjectives items={d.weekly} week={d.week.weekStart} />
+              </CardBody>
+            </Card>
+            <Card>
+              <CardHeader title="Recent days" description="How much of each plan was finished" />
+              <CardBody className="space-y-3">
+                {planHistory(14).length === 0 ? <p className="text-[13px] text-fg-muted">No plans yet. Your history appears here once you have planned a day.</p> : null}
+                {planHistory(14).map((h) => (
+                  <Link key={h.date} href={`/?tab=today&date=${h.date}`} className="block">
+                    <ProgressBar value={h.done} max={h.total} label={formatDate(h.date)} tone={h.done === h.total ? "ok" : "accent"} />
+                  </Link>
+                ))}
+              </CardBody>
+            </Card>
+          </div>
         </div>
       ) : null}
 

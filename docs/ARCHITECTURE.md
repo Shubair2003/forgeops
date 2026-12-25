@@ -83,7 +83,7 @@ flowchart LR
   weak --> prio[Daily priorities]
   srs --> prio
   apps[Applications and interview stages] --> prio
-  score --> progress[Command Centre progress]
+  score --> progress[Home page progress]
   gate --> progress
 ```
 

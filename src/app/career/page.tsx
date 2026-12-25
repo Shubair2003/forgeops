@@ -8,7 +8,7 @@ import { formatLpa, pct } from "@/lib/utils";
 import { applicationStats, compensationOverview, listGoals, upcomingInterviews } from "@/server/services/career";
 import { listCertifications } from "@/server/services/certifications";
 
-export const metadata = { title: "Career" };
+export const metadata = { title: "Job search" };
 
 export default function CareerPage() {
   const s = applicationStats();
@@ -18,7 +18,7 @@ export default function CareerPage() {
   const certs = listCertifications();
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career" }]} title="Career overview" description="The job search as a pipeline: what has been sent, what came back and what needs action." actions={<LinkButton href="/career/applications" variant="primary">Open applications</LinkButton>} />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Job search" }]} title="Job search" description="The job search as a pipeline: what has been sent, what came back and what needs action." actions={<LinkButton href="/career/applications" variant="primary">Open applications</LinkButton>} />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <ScoreTile label="Response rate" value={s.responded} max={s.sent} caption={`${s.responded} replies from ${s.sent} sent`} />
         <ScoreTile label="Interview rate" value={s.interviews} max={s.sent} caption={`${s.interviews} of ${s.sent} reached interview`} />

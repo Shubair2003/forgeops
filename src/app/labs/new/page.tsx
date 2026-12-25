@@ -12,7 +12,7 @@ export default function NewLabPage() {
   const skills = allSkillOptions();
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Labs", href: "/labs" }, { label: "New lab" }]} title="Create a lab" description="Write a lab for something the starter set does not cover. A lab needs at least one step and one validation check." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Labs", href: "/labs" }, { label: "New lab" }]} title="Create a lab" description="Write a lab for something the starter set does not cover. A lab needs at least one step and one validation check." />
       <Card className="max-w-4xl">
         <CardBody className="pt-5">
           <ActionForm action={createLabAction} className="space-y-4">

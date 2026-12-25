@@ -30,7 +30,7 @@ export default async function ApplicationsPage({ searchParams }: { searchParams:
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Applications" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Job search", href: "/career" }, { label: "Applications" }]}
         title="Job applications"
         description="Every application, its stage, the job description and what to do next."
         actions={

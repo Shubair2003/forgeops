@@ -60,6 +60,18 @@ export const TOOLS: ToolMeta[] = [
   { slug: "notice-period", name: "Last working day", summary: "Your last day after a notice period, and the earliest you can join.", kind: "calculator", group: "career", engine: LOCAL, skills: [] },
 ];
 
+/** Tools to suggest next to one: those sharing the most skills first, then others from the same section. */
+export function relatedTools(slug: string, limit = 6): ToolMeta[] {
+  const me = TOOLS.find((t) => t.slug === slug);
+  if (!me) return [];
+  return TOOLS.filter((t) => t.slug !== slug)
+    .map((t, i) => ({ t, i, shared: t.skills.filter((s) => me.skills.includes(s)).length, sameGroup: t.group === me.group ? 1 : 0 }))
+    .filter((x) => x.shared > 0 || x.sameGroup)
+    .sort((a, b) => b.shared - a.shared || b.sameGroup - a.sameGroup || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.t);
+}
+
 /** Tools that help practise a skill, in catalogue order. */
 export function toolsForSkill(skillSlug: string): ToolMeta[] {
   return TOOLS.filter((t) => t.skills.includes(skillSlug));

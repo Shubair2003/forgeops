@@ -25,7 +25,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ id
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Applications", href: "/career/applications" }, { label: a.company }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Applications", href: "/career/applications" }, { label: a.company }]}
         title={a.role}
         description={`${a.company}${a.location ? ` · ${a.location}` : ""}${a.salaryListed ? ` · ${a.salaryListed}` : ""}`}
         context={a.dateApplied ? `Applied ${formatDate(a.dateApplied)}${a.source ? ` via ${a.source}` : ""}` : undefined}

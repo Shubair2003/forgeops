@@ -45,7 +45,7 @@ export default async function CompaniesPage({ searchParams }: { searchParams: Pr
   const companies = q ? all.filter((c) => `${c.name} ${c.notes} ${c.location}`.toLowerCase().includes(q)) : all;
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Companies" }]} title="Companies" description="Companies are created automatically when you add an application. Keep research notes here so they are ready before a call." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Job search", href: "/career" }, { label: "Companies" }]} title="Companies" description="Companies are created automatically when you add an application. Keep research notes here so they are ready before a call." />
       <form method="get" className="mb-4 flex max-w-md gap-2" role="search">
         <Input name="q" defaultValue={q} placeholder="Search companies" aria-label="Search companies" />
         <Button type="submit">Search</Button>

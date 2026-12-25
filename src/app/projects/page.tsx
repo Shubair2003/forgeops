@@ -43,7 +43,7 @@ export default function ProjectsPage() {
   const custom = all.filter((p) => p.kind === "custom");
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Projects" }]} title="Portfolio projects" description="Each project has requirements, milestones with dependent tasks, and testing, security and documentation checklists. The quality score counts only what is verified: rows that need evidence earn nothing until evidence is attached." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]} title="Portfolio projects" description="Each project has requirements, milestones with dependent tasks, and testing, security and documentation checklists. The quality score counts only what is verified: rows that need evidence earn nothing until evidence is attached." />
       <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-wider text-fg-faint">Flagship projects</h2>
       <div className="mb-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {flagship.map((p) => (

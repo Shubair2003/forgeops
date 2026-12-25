@@ -177,7 +177,7 @@ export function careerProgress(db: DB = getDb()): { components: ProgressComponen
   const earned = flagships.reduce((n, p) => n + p.score.earned, 0);
   const possible = flagships.reduce((n, p) => n + p.score.possible, 0);
   const components: ProgressComponent[] = [
-    { key: "skills", label: "Skills", value: learn.byStatus.competent, max: learn.total, unit: "skills", href: "/learning", how: "Skills marked competent after passing the competency gate (criteria, quiz, lab), out of all roadmap skills." },
+    { key: "skills", label: "Skills", value: learn.byStatus.competent, max: learn.total, unit: "skills", href: "/learning", how: "Skills marked competent once their checklist, quiz and lab are done, out of all roadmap skills." },
     { key: "labs", label: "Labs", value: lab.completed, max: lab.total, unit: "labs", href: "/labs", how: "Labs with at least one completed attempt, out of all labs. An attempt completes only when every validation check is ticked." },
     { key: "projects", label: "Projects", value: earned, max: possible, unit: "points", href: "/projects", how: "Weighted checklist points verified across the three flagship projects. Rows needing evidence count only once evidence is attached." },
     { key: "interview", label: "Interview", value: readiness.correct, max: readiness.total, unit: "questions", href: "/interview", how: "Questions answered correctly the last time they were asked, out of the whole question bank." },

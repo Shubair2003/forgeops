@@ -15,7 +15,7 @@ export default function GoalsPage() {
   const closed = goals.filter((g) => g.status !== "active");
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Goals" }]} title="Goals and milestones" description="Goals are outcomes you are aiming for. Milestones are dated facts along the way: a certification passed, a project published, an offer accepted." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Job search", href: "/career" }, { label: "Goals" }]} title="Goals and milestones" description="Goals are outcomes you are aiming for. Milestones are dated facts along the way: a certification passed, a project published, an offer accepted." />
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-4 xl:col-span-2">
           {active.length === 0 ? <p className="text-[13px] text-fg-muted">No active goals. Add one on the right.</p> : null}

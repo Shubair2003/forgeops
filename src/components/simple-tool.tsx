@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyButton } from "@/components/ui/copy";
+import { CopyButton, DownloadButton } from "@/components/ui/copy";
 import { Button, Callout, Card, CardBody, CardHeader, Field, Input, Select, Textarea } from "@/components/ui/primitives";
 import { MAX_INPUT, ToolInputError, type OptionDef, type Opts, type SimpleTool } from "@/lib/workbench/tools/core";
 import { SIMPLE_TOOLS } from "@/lib/workbench/tools";
@@ -65,6 +65,7 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
   const [result, setResult] = useState<{ ok: true; text: string } | { ok: false; error: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [showingSample, setShowingSample] = useState(false);
   const run = useRef(0);
 
   useEffect(() => {
@@ -73,7 +74,9 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
       if (!live) return;
       setTool(t);
       setOpts(defaults(t.options));
-      setInput(t.input === "text" ? "" : "");
+      // Open with the sample filled in, so the result shows what the tool does straight away.
+      setInput(t.input === "text" ? (t.sample ?? "") : "");
+      setShowingSample(t.input === "text" && Boolean(t.sample));
     });
     return () => {
       live = false;
@@ -114,6 +117,7 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
     if (!f) return;
     if (f.size > MAX_INPUT) return setResult({ ok: false, error: `That file is ${Math.round(f.size / 1000)} KB. The limit is 200 KB.` });
     setInput(await f.text());
+    setShowingSample(false);
   }
 
   return (
@@ -121,11 +125,24 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
       <div className="space-y-6">
         {tool.input === "text" ? (
           <Card>
-            <CardHeader title={tool.inputLabel ?? "Input"} actions={tool.sample ? <Button size="sm" variant="ghost" onClick={() => setInput(tool.sample!)}>Try a sample</Button> : null} />
+            <CardHeader
+              title={tool.inputLabel ?? "Input"}
+              actions={
+                input ? (
+                  <Button size="sm" variant="ghost" onClick={() => (setInput(""), setShowingSample(false))}>
+                    Clear
+                  </Button>
+                ) : tool.sample ? (
+                  <Button size="sm" variant="ghost" onClick={() => (setInput(tool.sample!), setShowingSample(true))}>
+                    Try a sample
+                  </Button>
+                ) : null
+              }
+            />
             <CardBody>
               <Textarea
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => (setInput(e.target.value), setShowingSample(false))}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setDragging(true);
@@ -140,6 +157,7 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
                 placeholder="Paste here, or drop a file"
                 className={`font-mono text-[12.5px] leading-relaxed ${dragging ? "border-accent ring-2 ring-accent-soft" : ""}`}
               />
+              {showingSample ? <p className="mt-1.5 text-[12px] text-fg-muted">Sample shown. Replace it with your own.</p> : null}
             </CardBody>
           </Card>
         ) : null}
@@ -156,7 +174,17 @@ export function SimpleToolRunner({ slug }: { slug: string }) {
       </div>
 
       <Card className="h-fit" data-testid="tool-result">
-        <CardHeader title="Result" actions={result?.ok ? <CopyButton text={result.text} /> : null} />
+        <CardHeader
+          title="Result"
+          actions={
+            result?.ok ? (
+              <span className="flex gap-1">
+                <CopyButton text={result.text} />
+                <DownloadButton text={result.text} filename={tool.filename ?? `${slug}.${tool.output === "yaml" ? "yaml" : tool.output === "json" ? "json" : "txt"}`} />
+              </span>
+            ) : null
+          }
+        />
         <CardBody>
           {result === null ? (
             <p className="text-[13px] text-fg-muted">{busy ? "Working…" : tool.input === "text" ? "Paste something, or try the sample. Nothing you paste leaves this computer." : "Working…"}</p>

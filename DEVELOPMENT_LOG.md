@@ -240,3 +240,20 @@ Both were fixed, and the hostile sweep now feeds all 22 tools broken, huge and o
 
 **Verified:** 215 unit and integration tests (31 for the tools, including that generated Deployments and Ingresses pass ForgeOps' own Kubernetes validator and that every linked skill exists); 42 end-to-end tests (new: skill → tool → result → back, generator validation, filter, Compensation links; the navigation test opens all 32 tool pages); a browser sweep of every new tool on its sample.
 
+### Same day: what makes Fernbox feel easier, applied to ForgeOps
+
+**Compared side by side:**
+- Fernbox opens a tool with its sample and result already showing.
+- Its home page leads with one action, and its shortcuts are named after goals.
+- Its navigation is small, and every result has Copy and Download plus related tools.
+- ForgeOps opened tools empty, greeted new users with five 0% scores and a blank chart, had 20 sidebar links, and used names like "Command Centre" and "JD analyser".
+
+**Changed:**
+- **Home** leads with the top priority as "Your next step", then quick actions, then the scores. The chart appears after three days of data.
+- The **Planner** moved into Home's "Today's plan" tab, with day navigation and recent days; `/plan` redirects there.
+- **Career** is one "Job search" entry. `app/career/layout.tsx` adds section tabs, and each page keeps its own address and stays in search.
+- **Tools** open with their sample filled in, or checked for the checkers, with Clear, Copy and Download (`DownloadButton`), plus related tools (`relatedTools`: shared skills first, then the same section).
+- **Plain names** throughout.
+
+**Verified:** 215 unit and integration tests; 42 end-to-end tests (two updated for the new wording and the next-step card); browser check of Home, Today's plan through `/plan`, Job search tabs, tools opening with results, and related tools; README screenshots retaken from an empty demo database.
+

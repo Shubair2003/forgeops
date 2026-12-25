@@ -14,7 +14,7 @@ export default function InterviewPage() {
   return (
     <>
       <PageHeader
-        crumbs={[{ label: "Command Centre", href: "/" }, { label: "Interview prep" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Interview prep" }]}
         title="Interview prep"
         description="Scenario-led questions with model answers and marking rubrics. Readiness is counted from your latest answer to each question, and every question comes back on a spaced schedule."
         actions={

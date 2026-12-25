@@ -22,8 +22,8 @@ test.describe("navigation", () => {
     await page.locator("aside").getByRole("link", { name: "Labs", exact: true }).click();
     await expect(page).toHaveURL(/\/labs$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hands-on labs");
-    await page.getByRole("link", { name: "Command Centre" }).first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Command Centre");
+    await page.locator("aside").getByRole("link", { name: "Home", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Home");
   });
 
   test("detail pages, tabs and every workbench tool render", async ({ page }) => {
@@ -43,7 +43,7 @@ test.describe("navigation", () => {
       expect(response?.status(), path).toBe(404);
       await expect(page.getByText("Page not found")).toBeVisible();
     }
-    await page.getByRole("link", { name: "Back to Command Centre" }).click();
+    await page.getByRole("link", { name: "Back to Home" }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 
@@ -51,7 +51,8 @@ test.describe("navigation", () => {
     await page.goto("/");
     await expect(page.getByText("0 of 70 skills")).toBeVisible();
     await expect(page.getByText("0 of 29 labs")).toBeVisible();
-    await expect(page.getByText("The trend starts today")).toBeVisible();
+    await expect(page.getByText("A chart appears here after three days of use.")).toBeVisible();
+    await expect(page.getByTestId("next-step")).toContainText("Your next step");
     await page.goto("/career/applications");
     await expect(page.getByText("No applications yet")).toBeVisible();
     await page.goto("/assistant");

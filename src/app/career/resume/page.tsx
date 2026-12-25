@@ -16,7 +16,7 @@ export default function ResumePage() {
   const suggestions = suggestBullets().filter((s) => !saved.has(s.requirementId));
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Resume" }]} title="Resume" description="Track which resume version went where, and build bullets from work you can back with evidence." />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Job search", href: "/career" }, { label: "Resume" }]} title="Resume" description="Track which resume version went where, and build bullets from work you can back with evidence." />
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Card>

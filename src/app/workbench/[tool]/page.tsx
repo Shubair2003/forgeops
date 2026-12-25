@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/primitives";
 import { StarButton, TrackToolVisit } from "@/components/workbench-home";
 import { Checker, CidrCalculator, Generator, Reference } from "@/components/workbench";
 import { AZDO_DEFAULTS, generateAzdo } from "@/lib/workbench/azdo";
-import { SAMPLES, TOOLS } from "@/lib/workbench/catalog";
+import { relatedTools, SAMPLES, TOOLS } from "@/lib/workbench/catalog";
 import { generateGha, GHA_DEFAULTS } from "@/lib/workbench/gha";
 import { BASH_REFERENCE, LINUX_REFERENCE } from "@/lib/workbench/reference";
 import { SIMPLE_TOOLS } from "@/lib/workbench/tools";
@@ -23,13 +23,13 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
   if (!tool) notFound();
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Workbench", href: "/workbench" }, { label: tool.name }]} title={tool.name} description={tool.summary} context={tool.engine} actions={<StarButton slug={tool.slug} />} />
+      <PageHeader crumbs={[{ label: "Home", href: "/" }, { label: "Workbench", href: "/workbench" }, { label: tool.name }]} title={tool.name} description={tool.summary} context={tool.engine} actions={<StarButton slug={tool.slug} />} />
       <TrackToolVisit slug={tool.slug} />
       {slug === "yaml" ? <Checker tool="yaml" sample={SAMPLES.yaml} label="YAML" options="yaml" outputLabel="Formatted output" /> : null}
       {slug === "dockerfile" ? <Checker tool="dockerfile" sample={SAMPLES.dockerfile} label="Dockerfile" /> : null}
       {slug === "compose" ? <Checker tool="compose" sample={SAMPLES.compose} label="compose.yaml" /> : null}
       {slug === "kubernetes" ? <Checker tool="kubernetes" sample={SAMPLES.kubernetes} label="Kubernetes manifests" /> : null}
-      {slug === "terraform" ? <Checker tool="terraform" sample={SAMPLES.terraform} label="Terraform (HCL)" outputLabel="Formatted" /> : null}
+      {slug === "terraform" ? <Checker tool="terraform" sample={SAMPLES.terraform} label="Terraform (HCL)" outputLabel="Formatted" downloadName="main.tf" /> : null}
       {slug === "cidr" ? <CidrCalculator /> : null}
       {slug === "linux" ? <Reference entries={LINUX_REFERENCE} /> : null}
       {slug === "bash" ? <Reference entries={BASH_REFERENCE} /> : null}
@@ -76,6 +76,7 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
       ) : null}
       {slug in SIMPLE_TOOLS ? <SimpleToolRunner slug={slug} /> : null}
       <SkillLinks slugs={tool.skills} career={tool.group === "career"} />
+      <RelatedTools slug={tool.slug} />
     </>
   );
 }
@@ -86,7 +87,7 @@ function SkillLinks({ slugs, career }: { slugs: string[]; career: boolean }) {
   if (career)
     return (
       <p className="mt-6 text-[12.5px] text-fg-muted">
-        Track offers and your current pay on the <Link href="/career/compensation" className="link">Compensation</Link> page.
+        Track offers and your current pay on the <Link href="/career/compensation" className="link">Pay and offers</Link> page.
       </p>
     );
   if (!skills.length) return null;
@@ -99,6 +100,31 @@ function SkillLinks({ slugs, career }: { slugs: string[]; career: boolean }) {
             <Link href={`/learning/${s.slug}`} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 py-1 pl-3 pr-1.5 text-[12.5px] text-fg hover:border-accent">
               {s.name}
               <SkillStatusBadge status={s.status} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** One tool leads to the next: others that help with the same skills or sit in the same section. */
+function RelatedTools({ slug }: { slug: string }) {
+  const list = relatedTools(slug);
+  if (!list.length) return null;
+  return (
+    <section className="mt-6" data-testid="related-tools">
+      <div className="mb-2 flex items-baseline justify-between gap-2">
+        <h2 className="text-[13.5px] font-semibold text-fg">More tools like this</h2>
+        <Link href="/workbench" className="link text-[12.5px]">
+          All tools →
+        </Link>
+      </div>
+      <ul className="flex flex-wrap gap-2">
+        {list.map((t) => (
+          <li key={t.slug}>
+            <Link href={`/workbench/${t.slug}`} className="inline-block rounded-full border border-border bg-surface-2 px-3 py-1 text-[12.5px] text-fg hover:border-accent" title={t.summary}>
+              {t.name}
             </Link>
           </li>
         ))}
