@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { CtcEstimator } from "@/components/ctc-estimator";
 import { ActionButton, ActionForm } from "@/components/ui/action-form";
+import { TOOLS } from "@/lib/workbench/catalog";
 import { Badge, Button, Card, CardBody, CardHeader, Field, Input, PageHeader, ScoreTile, Select } from "@/components/ui/primitives";
 import { formatDate, today } from "@/lib/dates";
 import { estimateInHand } from "@/lib/ctc";
@@ -22,6 +23,14 @@ export default function CompensationPage() {
   return (
     <>
       <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Career", href: "/career" }, { label: "Compensation" }]} title="Compensation" description="Current, target and offered pay in one place. Judge an offer by its fixed in-hand pay, not the headline CTC." />
+      <nav aria-label="Job change calculators" className="-mt-3 mb-6 flex flex-wrap items-center gap-2 text-[12.5px] text-fg-muted" data-testid="career-calculators">
+        Calculators:
+        {TOOLS.filter((t) => t.group === "career").map((t) => (
+          <Link key={t.slug} href={`/workbench/${t.slug}`} className="rounded-full border border-border bg-surface-2 px-3 py-1 text-fg hover:border-accent">
+            {t.name}
+          </Link>
+        ))}
+      </nav>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <ScoreTile label="Current CTC" value={current ?? 0} max={target ?? Math.max(current ?? 1, 1)} display={current != null ? formatLpa(current) : "Not set"} caption={c.current ? `Since ${formatDate(c.current.effectiveDate)}` : "Add a record below"} tone="neutral" />
         <ScoreTile label="Target CTC" value={target ?? 0} max={Math.max(target ?? 1, 1)} display={target != null ? formatLpa(target) : "Not set"} caption={target != null && current ? `${(target / current).toFixed(1)}× current` : "Short-term target"} tone="accent" />

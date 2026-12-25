@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SimpleToolRunner } from "@/components/simple-tool";
+import { SkillStatusBadge } from "@/components/common";
 import { PageHeader } from "@/components/ui/primitives";
 import { StarButton, TrackToolVisit } from "@/components/workbench-home";
 import { Checker, CidrCalculator, Generator, Reference } from "@/components/workbench";
@@ -6,6 +9,8 @@ import { AZDO_DEFAULTS, generateAzdo } from "@/lib/workbench/azdo";
 import { SAMPLES, TOOLS } from "@/lib/workbench/catalog";
 import { generateGha, GHA_DEFAULTS } from "@/lib/workbench/gha";
 import { BASH_REFERENCE, LINUX_REFERENCE } from "@/lib/workbench/reference";
+import { SIMPLE_TOOLS } from "@/lib/workbench/tools";
+import { getSkillBySlug } from "@/server/services/learning";
 
 export async function generateMetadata({ params }: { params: Promise<{ tool: string }> }) {
   const slug = (await params).tool;
@@ -69,6 +74,35 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
           ]}
         />
       ) : null}
+      {slug in SIMPLE_TOOLS ? <SimpleToolRunner slug={slug} /> : null}
+      <SkillLinks slugs={tool.skills} career={tool.group === "career"} />
     </>
+  );
+}
+
+/** Where this tool fits on the roadmap: links back to the skills it helps practise. */
+function SkillLinks({ slugs, career }: { slugs: string[]; career: boolean }) {
+  const skills = slugs.map((s) => getSkillBySlug(s)).filter((s) => s !== undefined);
+  if (career)
+    return (
+      <p className="mt-6 text-[12.5px] text-fg-muted">
+        Track offers and your current pay on the <Link href="/career/compensation" className="link">Compensation</Link> page.
+      </p>
+    );
+  if (!skills.length) return null;
+  return (
+    <section className="mt-6 rounded-xl border border-border bg-surface p-4" data-testid="tool-skills">
+      <h2 className="text-[13.5px] font-semibold text-fg">Helps with these skills</h2>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {skills.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/learning/${s.slug}`} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 py-1 pl-3 pr-1.5 text-[12.5px] text-fg hover:border-accent">
+              {s.name}
+              <SkillStatusBadge status={s.status} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

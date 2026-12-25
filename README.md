@@ -35,7 +35,8 @@ Learn the skills in order, practise them in hands-on labs, prepare for interview
 | **🎤 Prepare for interviews** | 125 interview questions with model answers. Practise, run timed mock interviews, and see due questions again before you forget them. |
 | **🛠 Build projects** | Portfolio projects broken into milestones and tasks, with a checklist that only counts what you have evidence for. |
 | **💼 Track your job search** | Applications, companies, interview stages, job-description gap analysis, resume versions and salary offers. |
-| **🔧 Everyday DevOps tools** | Paste or drop a Dockerfile, Compose file, Kubernetes manifest, Terraform or YAML and ForgeOps picks the right checker. They flag mistakes and secrets left in files. Plus pipeline generators, a subnet calculator and command references. |
+| **🔧 32 DevOps tools** | Paste or drop a Dockerfile, Compose file, Kubernetes manifest, Terraform or YAML and ForgeOps picks the right checker. Plus generators for pipelines and Kubernetes, and a JWT decoder, certificate reader, regex tester, cron explainer, JSON tools, access log summary, subnet and chmod calculators. Each skill links to the tools that help with it. |
+| **💰 Job change calculators** | Old or new tax regime, EPF, gratuity, and your last working day after notice (India, 2026-27 rules). |
 | **🔎 Search everything** | Press ⌘K (Ctrl+K on Windows) to jump to any page, skill, lab, tool, question or application. |
 | **🤖 Optional AI help** | Bring your own Anthropic or OpenAI-compatible key, or use a local Ollama model. Off by default. |
 

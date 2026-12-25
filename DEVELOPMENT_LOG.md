@@ -221,3 +221,22 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 
 **Verified:** type check; 182 unit and integration tests (new: hostile inputs, file detection); 39 end-to-end tests (new: search, paste-to-check with a token caught, stars and recents, YAML bomb message); manual check in the browser at desktop and phone width, with no console errors.
 
+### Same day: 22 tools from Fernbox, linked to skills
+
+**Chosen from Fernbox's 632 tools:** the ones a DevOps learner or job-seeker uses weekly. Image, PDF, video, social and design tools were left out as off-topic.
+
+**How:** each tool is a pure function in `src/lib/workbench/tools/`, rewritten in TypeScript from the Fernbox code, with Fernbox's worked answers carried over as tests. They share one runner (`components/simple-tool.tsx`): input, options, a live result with Copy, file drop, and nothing sent to the server. `tools/index.ts` loads each tool on demand. The catalogue now gives every tool a section and the roadmap skills it supports. `toolsForSkill` feeds the skill page's Practise step, and each tool page links back.
+
+**Kept from the Fernbox safety work:**
+- The regex tester runs in a worker that is stopped after 2 seconds, so a pattern like `(a+)+$` can't freeze the window (checked in the browser).
+- JSON tools keep big integers exact.
+- The YAML converter reports bombs.
+- Generators validate every field that is written into YAML.
+
+**Found by the new tests:**
+- Hide secrets masked `[AWS KEY ID]` a second time, as `[REDACTED] KEY ID]`.
+- The Deployment generator accepted a health path containing a line break, which could add YAML to the file.
+Both were fixed, and the hostile sweep now feeds all 22 tools broken, huge and odd input.
+
+**Verified:** 215 unit and integration tests (31 for the tools, including that generated Deployments and Ingresses pass ForgeOps' own Kubernetes validator and that every linked skill exists); 42 end-to-end tests (new: skill → tool → result → back, generator validation, filter, Compensation links; the navigation test opens all 32 tool pages); a browser sweep of every new tool on its sample.
+

@@ -7,6 +7,14 @@ Downloads are on the [Releases page](https://github.com/Shubair2003/forgeops/rel
 - **Search everything.** Press ⌘K (Ctrl+K on Windows), or / on any page, to find a page, skill, lab, Workbench tool, project, certification, application, company or interview question. Recent results are remembered.
 - **Check a file in one step.** Paste or drop a file at the top of the Workbench. ForgeOps works out whether it's a Dockerfile, Compose file, Kubernetes manifests, Terraform, a workflow or plain YAML/JSON, and opens the right checker with it already checked. The checkers also accept dropped files.
 - **Starred and recent tools** at the top of the Workbench. Star a tool from its page.
+- **22 new Workbench tools**, ported from the Fernbox tools site with their tests:
+  - *Generate:* Kubernetes Deployment, Ingress and Secret generators; `docker run` to Compose; cron schedule builder.
+  - *Convert and decode:* JWT decoder and HS256 verifier; Base64; certificate reader (names, expiry, key, fingerprint); JSON ↔ YAML; pick from JSON with a path; compare JSON.
+  - *Troubleshoot:* regex tester; access log summary; cron schedule explainer; timestamp converter; HTTP status codes.
+  - *Also:* chmod calculator; hide secrets in text.
+  - *Job change calculators:* old or new tax regime, EPF balance, gratuity, and last working day after notice. These are also linked from the Compensation page.
+- **Tools are linked to skills.** Each skill's Practise step lists the Workbench tools for it (the permissions skill offers the chmod calculator, for example), and each tool links back to its skills.
+- The Workbench page is split into sections, with a filter box.
 - **Secrets are caught by their shape.** All five checkers now spot AWS keys, Azure storage keys and SAS links, GitHub, GitLab, Slack, Stripe, Google and npm tokens, bearer tokens, private keys and passwords in links or connection strings, even when the setting has an innocent name.
 - **Fixes from a safety pass:**
   - A "YAML bomb" (aliases nested to use huge amounts of memory) made the Compose and Kubernetes checkers fail. It is now reported as a problem.

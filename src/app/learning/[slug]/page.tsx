@@ -31,6 +31,7 @@ import {
   updateAssignmentAction,
   updateSkillAction,
 } from "@/server/actions/learning";
+import { toolsForSkill } from "@/lib/workbench/catalog";
 import { allSkillOptions, getSkillDetail, listRoadmap, RESOURCE_KINDS, skillAfter, skillStep, type SkillStep } from "@/server/services/learning";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -85,6 +86,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
   const unmet = d.prereqs.filter((p) => !p.met);
   const criteriaDone = d.criteria.filter((c) => c.done).length;
   const finishedQuizzes = d.quizzes.filter((q) => q.finishedAt);
+  const tools = toolsForSkill(skill.slug);
 
   return (
     <>
@@ -258,6 +260,22 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             )}
+
+            {tools.length ? (
+              <>
+                <h3 className="mt-4 text-[13px] font-medium text-fg">Workbench tools for this skill</h3>
+                <p className="text-[12px] text-fg-faint">Try what you are learning on real input. They run on this computer.</p>
+                <ul className="mt-1.5 flex flex-wrap gap-2" data-testid="skill-tools">
+                  {tools.map((t) => (
+                    <li key={t.slug}>
+                      <Link href={`/workbench/${t.slug}`} className="inline-flex flex-col rounded-lg border border-border bg-surface-2 px-3 py-1.5 hover:border-accent" title={t.summary}>
+                        <span className="text-[12.5px] font-medium text-fg">{t.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
 
             {d.assignments.length ? (
               <>

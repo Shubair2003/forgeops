@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button, Card, CardBody, Textarea } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
-import { TOOLS, type ToolMeta } from "@/lib/workbench/catalog";
+import { TOOL_GROUPS, TOOLS, type ToolMeta } from "@/lib/workbench/catalog";
 import { detectFile, HANDOFF_KEY, type Detection } from "@/lib/workbench/detect";
 
 const MAX_CHARS = 200_000;
@@ -186,5 +186,57 @@ export function QuickCheck() {
         </div>
       </CardBody>
     </Card>
+  );
+}
+
+const KIND_LABEL = { checker: "Checker", generator: "Generator", converter: "Converter", calculator: "Calculator", reference: "Reference" } as const;
+
+/** Every tool, in sections, with a filter box. */
+export function ToolDirectory() {
+  const [q, setQ] = useState("");
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const match = (t: ToolMeta) => words.every((w) => `${t.name} ${t.summary} ${t.slug}`.toLowerCase().includes(w));
+  const shown = TOOLS.filter(match);
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <label htmlFor="tool-filter" className="sr-only">
+          Filter tools
+        </label>
+        <input
+          id="tool-filter"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={`Filter ${TOOLS.length} tools, for example “jwt” or “kubernetes”`}
+          className="field h-9 w-full max-w-md"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        {q ? <span className="text-[12.5px] text-fg-muted">{shown.length ? `${shown.length} shown` : "No tool matches. Try a shorter word."}</span> : null}
+      </div>
+      {TOOL_GROUPS.map((g) => {
+        const list = shown.filter((t) => t.group === g.key);
+        if (!list.length) return null;
+        return (
+          <section key={g.key} className="mb-7" data-group={g.key}>
+            <h2 className="text-[15px] font-semibold text-fg">{g.label}</h2>
+            <p className="mb-3 text-[12.5px] text-fg-muted">{g.blurb}</p>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {list.map((t) => (
+                <Link key={t.slug} href={`/workbench/${t.slug}`} className="group">
+                  <Card className="h-full p-4 transition-colors group-hover:border-accent">
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                      <h3 className="text-[14px] font-semibold text-fg">{t.name}</h3>
+                      <span className="shrink-0 text-[11px] text-fg-faint">{KIND_LABEL[t.kind]}</span>
+                    </div>
+                    <p className="text-[12.5px] leading-relaxed text-fg-muted">{t.summary}</p>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
   );
 }

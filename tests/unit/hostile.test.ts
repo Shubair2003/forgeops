@@ -126,3 +126,45 @@ describe("CSV export cannot smuggle in spreadsheet formulas", () => {
     expect(parseCsvObjects(toCsv(["a", "b"], rows)).rows).toEqual([{ a: '=HYPERLINK("x")', b: "+44 20 7946 0000" }, { a: "Acme", b: "-5" }]);
   });
 });
+
+describe("every small tool survives nasty input", () => {
+  const nasty = [
+    "",
+    " ",
+    "\u0000\u0001\u0002",
+    "x".repeat(199_000),
+    "[".repeat(50_000) + "]".repeat(50_000),
+    '{"__proto__":{"polluted":true},"constructor":{"prototype":{"polluted":true}}}',
+    "a: &a [1]\nb: *a\n".repeat(2000),
+    "😀𝔘nicode \u202e reversed \u200b zero-width",
+    "-----BEGIN CERTIFICATE-----\n" + "A".repeat(5000) + "\n-----END CERTIFICATE-----",
+    "docker run " + "-e A=1 ".repeat(5000) + "alpine",
+    "eyJ" + "a".repeat(10000) + ".eyJ.x",
+  ];
+  it("each one answers or explains, quickly, without changing the app's objects", async () => {
+    const { SIMPLE_TOOLS } = await import("@/lib/workbench/tools");
+    const { ToolInputError } = await import("@/lib/workbench/tools/core");
+    for (const [slug, load] of Object.entries(SIMPLE_TOOLS)) {
+      const tool = await load();
+      const opts = Object.fromEntries((tool.options ?? []).map((o) => [o.key, o.type === "date" && o.default === "today" ? "2026-12-28" : o.default]));
+      for (const input of tool.input === "text" ? nasty : [""]) {
+        const t = Date.now();
+        try {
+          const out = await tool.run(input, opts);
+          expect(typeof out, slug).toBe("string");
+        } catch (e) {
+          expect(e, `${slug}: ${(e as Error).message}`).toBeInstanceOf(ToolInputError);
+        }
+        expect(Date.now() - t, `${slug} on ${input.slice(0, 20)}…`).toBeLessThan(3000);
+      }
+    }
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  }, 120_000);
+
+  it("generators reject option values that would break the YAML they write", async () => {
+    const { makeDeployment } = await import("@/lib/workbench/tools/kubernetes");
+    expect(() => makeDeployment({ name: "web", image: "nginx\nkind: Secret", port: 80, replicas: 1, cpu: "1", memory: "1Gi", health: "", service: false })).toThrow(/image/);
+    expect(() => makeDeployment({ name: "web", image: "nginx", port: 80, replicas: 1, cpu: "1", memory: "1Gi", health: "/x\n  injected: true", service: false })).toThrow(/health path/);
+    expect(() => makeDeployment({ name: "web", image: "nginx", port: 80, replicas: 1, cpu: "1", memory: "1Gi", health: "/healthz?ready=1", service: false })).not.toThrow();
+  });
+});
