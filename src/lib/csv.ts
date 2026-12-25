@@ -40,13 +40,18 @@ export function parseCsvObjects(text: string): { headers: string[]; rows: Record
   const headers = all[0].map((h) => h.trim().toLowerCase());
   return {
     headers,
-    rows: all.slice(1).map((r) => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim()]))),
+    // Undo the leading ' that toCsv adds to formula-like text, so an export can be imported again unchanged.
+    rows: all.slice(1).map((r) => Object.fromEntries(headers.map((h, i) => [h, (r[i] ?? "").trim().replace(/^'(?=[=+\-@])/, "")]))),
   };
 }
 
 export function toCsv(headers: string[], rows: (string | number | null | undefined)[][]): string {
   const esc = (v: string | number | null | undefined) => {
-    const s = v == null ? "" : String(v);
+    let s = v == null ? "" : String(v);
+    // Spreadsheet apps run a text cell that starts with = + - @ (or a tab or return) as a
+    // formula, which can open links or run commands. A leading ' makes it plain text.
+    // Real numbers pass through, so -5 stays a number.
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = `'${s}`;
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [headers, ...rows].map((r) => r.map(esc).join(",")).join("\n") + "\n";

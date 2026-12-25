@@ -2,6 +2,17 @@
 
 Downloads are on the [Releases page](https://github.com/Shubair2003/forgeops/releases). Updating keeps your data.
 
+## 1.0.4 (unreleased)
+
+- **Search everything.** Press ⌘K (Ctrl+K on Windows), or / on any page, to find a page, skill, lab, Workbench tool, project, certification, application, company or interview question. Recent results are remembered.
+- **Check a file in one step.** Paste or drop a file at the top of the Workbench. ForgeOps works out whether it's a Dockerfile, Compose file, Kubernetes manifests, Terraform, a workflow or plain YAML/JSON, and opens the right checker with it already checked. The checkers also accept dropped files.
+- **Starred and recent tools** at the top of the Workbench. Star a tool from its page.
+- **Secrets are caught by their shape.** All five checkers now spot AWS keys, Azure storage keys and SAS links, GitHub, GitLab, Slack, Stripe, Google and npm tokens, bearer tokens, private keys and passwords in links or connection strings, even when the setting has an innocent name.
+- **Fixes from a safety pass:**
+  - A "YAML bomb" (aliases nested to use huge amounts of memory) made the Compose and Kubernetes checkers fail. It is now reported as a problem.
+  - Converting YAML to JSON rounded long whole numbers such as 19-digit IDs. They now keep every digit.
+  - The applications CSV export left text such as `=HYPERLINK(...)` as it was, which spreadsheet apps can run as a formula. Such cells now start with a `'`, which is removed again on import.
+
 ## 1.0.3 (23 December 2026)
 
 - The GitHub page is reorganised for people deciding whether to download: download buttons, screenshots, install steps and common questions first; developer notes moved to [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).

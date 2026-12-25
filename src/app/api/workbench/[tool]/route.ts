@@ -7,6 +7,7 @@ import { checkDockerfile } from "@/lib/workbench/dockerfile";
 import { generateGha, GHA_DEFAULTS } from "@/lib/workbench/gha";
 import { checkK8s } from "@/lib/workbench/k8s";
 import { checkTerraform } from "@/lib/workbench/terraform";
+import { withSecretScan } from "@/lib/workbench/secrets";
 import { sortFindings, summarise, type CheckResult } from "@/lib/workbench/types";
 import { checkYaml } from "@/lib/workbench/yaml-tool";
 import { json, route } from "@/server/api";
@@ -33,27 +34,27 @@ export const POST = route<Ctx>(async (request, { params }) => {
     switch (tool) {
       case "yaml": {
         const b = textBody.parse(body);
-        return json(merge(checkYaml(b.text, { indent: b.indent, output: b.output }), null));
+        return json(merge(withSecretScan(checkYaml(b.text, { indent: b.indent, output: b.output }), b.text), null));
       }
       case "dockerfile": {
         const b = textBody.parse(body);
-        return json(merge(checkDockerfile(b.text), b.text.trim() ? await realHadolint(b.text) : null));
+        return json(merge(withSecretScan(checkDockerfile(b.text), b.text), b.text.trim() ? await realHadolint(b.text) : null));
       }
       case "compose": {
         const b = textBody.parse(body);
-        const base = checkCompose(b.text);
+        const base = withSecretScan(checkCompose(b.text), b.text);
         // Only ask the real parser once the file is at least valid YAML with services.
         const real = base.findings.some((f) => f.rule === "CP001" || f.rule === "CP002") ? null : await realComposeConfig(b.text);
         return json(merge(base, real));
       }
       case "kubernetes": {
         const b = textBody.parse(body);
-        const r = checkK8s(b.text);
+        const r = withSecretScan(checkK8s(b.text), b.text);
         return json({ ...merge(r, null), resources: r.resources });
       }
       case "terraform": {
         const b = textBody.parse(body);
-        return json(merge(checkTerraform(b.text), b.text.trim() ? await realTerraformFmt(b.text) : null));
+        return json(merge(withSecretScan(checkTerraform(b.text), b.text), b.text.trim() ? await realTerraformFmt(b.text) : null));
       }
       case "cidr": {
         const b = z.object({ cidr: z.string().max(60).optional(), newPrefix: z.number().int().optional(), list: z.array(z.string().max(60)).max(64).optional(), hosts: z.number().optional(), reserved: z.number().int().min(0).max(8).optional() }).parse(body);

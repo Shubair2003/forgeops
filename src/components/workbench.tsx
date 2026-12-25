@@ -1,12 +1,16 @@
 "use client";
 
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CodeBlock } from "@/components/ui/copy";
 import { Badge, Button, Callout, Card, CardBody, CardHeader, Field, Input, Select, Textarea } from "@/components/ui/primitives";
 import type { CidrInfo } from "@/lib/workbench/cidr";
+import { HANDOFF_KEY } from "@/lib/workbench/detect";
 import type { RefEntry } from "@/lib/workbench/reference";
 import type { Engine, Finding } from "@/lib/workbench/types";
+
+/** The API accepts 200,000 characters; a file this size or smaller fits. */
+const MAX_FILE_BYTES = 200_000;
 
 async function call<T>(tool: string, body: unknown): Promise<T> {
   const res = await fetch(`/api/workbench/${tool}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
@@ -83,12 +87,40 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
   const [result, setResult] = useState<CheckResponse | null>(null);
   const [indent, setIndent] = useState(2);
   const [output, setOutput] = useState<"yaml" | "json">("yaml");
+  const [dragging, setDragging] = useState(false);
 
-  async function run() {
+  // Text handed over from the Workbench page's paste box: fill it in and check it straight away.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(HANDOFF_KEY);
+      if (!raw) return;
+      const h = JSON.parse(raw) as { tool?: string; text?: string };
+      if (h.tool !== tool || typeof h.text !== "string") return;
+      sessionStorage.removeItem(HANDOFF_KEY);
+      setText(h.text);
+      void run(h.text);
+    } catch {
+      /* storage blocked: nothing was handed over */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, []);
+
+  async function onDrop(e: React.DragEvent) {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    if (file.size > MAX_FILE_BYTES) return setError(`That file is ${Math.round(file.size / 1000)} KB. The checkers take files up to 200 KB.`);
+    const content = await file.text();
+    setText(content);
+    void run(content);
+  }
+
+  async function run(input: string = text) {
     setBusy(true);
     setError(null);
     try {
-      setResult(await call<CheckResponse>(tool, options === "yaml" ? { text, indent, output } : { text }));
+      setResult(await call<CheckResponse>(tool, options === "yaml" ? { text: input, indent, output } : { text: input }));
     } catch (e) {
       setResult(null);
       setError(e instanceof Error ? e.message : "The check could not be run.");
@@ -102,7 +134,21 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
       <Card>
         <CardHeader title={label} actions={<Button size="sm" variant="ghost" onClick={() => setText(sample)}>Load a sample with problems</Button>} />
         <CardBody>
-          <Textarea value={text} onChange={(e) => setText(e.target.value)} rows={22} spellCheck={false} aria-label={label} className="font-mono text-[12.5px] leading-relaxed" placeholder="Paste here" />
+          <Textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+            rows={22}
+            spellCheck={false}
+            aria-label={label}
+            className={`font-mono text-[12.5px] leading-relaxed ${dragging ? "border-accent ring-2 ring-accent-soft" : ""}`}
+            placeholder="Paste here, or drop a file"
+          />
           <div className="mt-3 flex flex-wrap items-end gap-3">
             {options === "yaml" ? (
               <>
@@ -120,7 +166,7 @@ export function Checker({ tool, sample, label, outputLabel, options }: { tool: s
                 </Field>
               </>
             ) : null}
-            <Button variant="primary" onClick={run} disabled={busy}>
+            <Button variant="primary" onClick={() => run()} disabled={busy}>
               {busy ? "Checking…" : "Check"}
             </Button>
           </div>

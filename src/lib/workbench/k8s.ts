@@ -1,4 +1,5 @@
 import { parseAllDocuments } from "yaml";
+import { BOMB_MESSAGE, safeToJS } from "./yaml-safe";
 import { sortFindings, type CheckResult, type Finding } from "./types";
 
 type Dict = Record<string, unknown>;
@@ -70,7 +71,12 @@ export function checkK8s(text: string): CheckResult & { resources: { kind: strin
     const line = doc.range ? text.slice(0, doc.range[0]).split("\n").length : undefined;
     for (const e of doc.errors) f.push({ severity: "error", rule: "K001", message: `YAML: ${e.message.split("\n")[0]}`, line: e.linePos?.[0].line });
     if (doc.errors.length) continue;
-    const obj = doc.toJS() as unknown;
+    const parsed = safeToJS(doc);
+    if (!parsed) {
+      f.push({ severity: "error", rule: "K000", message: BOMB_MESSAGE, line });
+      continue;
+    }
+    const obj = parsed.value;
     if (obj == null) continue;
     if (!isDict(obj)) {
       f.push({ severity: "error", rule: "K002", message: "Each document must be a mapping with apiVersion, kind and metadata.", line });

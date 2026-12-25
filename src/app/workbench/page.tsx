@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Badge, Card, PageHeader } from "@/components/ui/primitives";
+import { QuickCheck, ToolShelf } from "@/components/workbench-home";
 import { TOOLS } from "@/lib/workbench/catalog";
 import { availableTools } from "@/server/tools";
 
@@ -25,6 +26,8 @@ export default async function WorkbenchPage() {
           </Badge>
         ))}
       </div>
+      <QuickCheck />
+      <ToolShelf />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {TOOLS.map((t) => (
           <Link key={t.slug} href={`/workbench/${t.slug}`}>

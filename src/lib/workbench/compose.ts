@@ -1,4 +1,5 @@
 import { parseDocument } from "yaml";
+import { BOMB_MESSAGE, safeToJS } from "./yaml-safe";
 import { sortFindings, type CheckResult, type Finding } from "./types";
 
 type Dict = Record<string, unknown>;
@@ -22,7 +23,9 @@ export function checkCompose(text: string): CheckResult {
   if (doc.errors.length) {
     return { ok: false, engines, findings: doc.errors.map((e) => ({ severity: "error" as const, rule: "CP001", message: `YAML: ${e.message.split("\n")[0]}`, line: e.linePos?.[0].line })) };
   }
-  const root = doc.toJS() as unknown;
+  const parsed = safeToJS(doc);
+  if (!parsed) return { ok: false, engines, findings: [{ severity: "error", rule: "CP000", message: BOMB_MESSAGE }] };
+  const root = parsed.value;
   if (!isDict(root)) return { ok: false, engines, findings: [{ severity: "error", rule: "CP002", message: "A compose file must be a mapping with a top-level “services” key." }] };
   if (!isDict(root.services) || Object.keys(root.services).length === 0) {
     return { ok: false, engines, findings: [{ severity: "error", rule: "CP002", message: "No services defined. A compose file needs a top-level “services” mapping." }] };

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/primitives";
+import { StarButton, TrackToolVisit } from "@/components/workbench-home";
 import { Checker, CidrCalculator, Generator, Reference } from "@/components/workbench";
 import { AZDO_DEFAULTS, generateAzdo } from "@/lib/workbench/azdo";
 import { SAMPLES, TOOLS } from "@/lib/workbench/catalog";
@@ -17,7 +18,8 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
   if (!tool) notFound();
   return (
     <>
-      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Workbench", href: "/workbench" }, { label: tool.name }]} title={tool.name} description={tool.summary} context={tool.engine} />
+      <PageHeader crumbs={[{ label: "Command Centre", href: "/" }, { label: "Workbench", href: "/workbench" }, { label: tool.name }]} title={tool.name} description={tool.summary} context={tool.engine} actions={<StarButton slug={tool.slug} />} />
+      <TrackToolVisit slug={tool.slug} />
       {slug === "yaml" ? <Checker tool="yaml" sample={SAMPLES.yaml} label="YAML" options="yaml" outputLabel="Formatted output" /> : null}
       {slug === "dockerfile" ? <Checker tool="dockerfile" sample={SAMPLES.dockerfile} label="Dockerfile" /> : null}
       {slug === "compose" ? <Checker tool="compose" sample={SAMPLES.compose} label="compose.yaml" /> : null}

@@ -68,6 +68,15 @@ Run on 16 November 2026, macOS 27 (arm64), Node 26.12, Chrome stable.
 | `npm run verify:restart` | **6 of 6 checks passed** |
 | `npm run build` | Succeeded (run as part of the end-to-end suite) |
 
+### Version 1.0.4, unreleased (25 December 2026)
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | Passed, no errors |
+| `npm test` | **182 passed**, 13 files (new: 22 hostile-input tests, 5 file-detection tests) |
+| `npm run test:e2e` | **39 passed** (new: search, paste-to-check, starred and recent tools, YAML bomb) |
+| Browser, desktop and phone width | Search, paste-to-check and stars work; no console errors |
+
 ### Version 1.0.2 (23 December 2026)
 
 | Check | Result |

@@ -1,5 +1,6 @@
 "use client";
 
+import { CommandPalette, SearchButton } from "@/components/command-palette";
 import { ThemeSwitch } from "@/components/theme-switch";
 import type { ThemePref } from "@/lib/theme";
 import {
@@ -129,16 +130,23 @@ export function Sidebar({ theme, userName }: { theme: ThemePref; userName: strin
         <div className="flex h-12 items-center border-b border-border px-3">
           <Brand />
         </div>
+        <div className="px-2 pt-3">
+          <SearchButton />
+        </div>
         <NavList pathname={pathname} />
         {footer}
       </aside>
+      <CommandPalette />
 
       {/* Mobile top bar */}
       <header data-mobile-bar className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-border bg-surface px-3 md:hidden">
         <Brand />
+        <span className="flex items-center gap-1">
+          <SearchButton compact />
         <button type="button" onClick={() => setOpen(true)} className="flex h-8 w-8 items-center justify-center rounded-md text-fg-muted hover:bg-surface-2" aria-label="Open navigation" aria-expanded={open}>
           <Menu size={18} />
         </button>
+        </span>
       </header>
 
       {/* Mobile drawer */}

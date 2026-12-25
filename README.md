@@ -35,7 +35,8 @@ Learn the skills in order, practise them in hands-on labs, prepare for interview
 | **🎤 Prepare for interviews** | 125 interview questions with model answers. Practise, run timed mock interviews, and see due questions again before you forget them. |
 | **🛠 Build projects** | Portfolio projects broken into milestones and tasks, with a checklist that only counts what you have evidence for. |
 | **💼 Track your job search** | Applications, companies, interview stages, job-description gap analysis, resume versions and salary offers. |
-| **🔧 Everyday DevOps tools** | Checkers for Dockerfiles, Compose, Kubernetes, YAML and Terraform, plus pipeline generators, a subnet calculator and command references. |
+| **🔧 Everyday DevOps tools** | Paste or drop a Dockerfile, Compose file, Kubernetes manifest, Terraform or YAML and ForgeOps picks the right checker. They flag mistakes and secrets left in files. Plus pipeline generators, a subnet calculator and command references. |
+| **🔎 Search everything** | Press ⌘K (Ctrl+K on Windows) to jump to any page, skill, lab, tool, question or application. |
 | **🤖 Optional AI help** | Bring your own Anthropic or OpenAI-compatible key, or use a local Ollama model. Off by default. |
 
 ## How learning works

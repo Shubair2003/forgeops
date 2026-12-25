@@ -201,3 +201,23 @@ Newest entries at the bottom. One entry per phase, written when the phase ended.
 
 **Verified:** 155 unit and integration tests; 34 end-to-end tests (new: System follows the computer, Light and Dark survive a reload, the Settings switch; two older tests updated for the new switch); the installed Mac app switched to Light, with the title bar following.
 
+## 1.0.4 (unreleased): search, quicker Workbench, and a safety pass (25 Dec 2026)
+
+**Why.** Ideas carried over from building a large browser-tools site (Fernbox): a ⌘K search box, paste-or-drop detection that opens the right tool, starred and recent tools, and a safety pass that feeds every tool hostile input.
+
+**Safety pass first.** A probe fed the Workbench and the CSV export the inputs that had broken the tools site:
+- **YAML bombs:** the Compose and Kubernetes checkers (and YAML to JSON) threw on a "billion laughs" file. `yaml-safe.ts` turns it into an error finding.
+- **Long numbers:** YAML to JSON turned `1234567890123456789` into `1234567890123456800`. YAML is now parsed with `intAsBigInt`, and `stringifyExact` writes BigInts back as their digits.
+- **Secrets:** the checkers only knew secret-sounding names. `secrets.ts` recognises 15 secret formats by shape and adds `SEC001` for anything a checker's own rules missed, without repeating them. Placeholders such as `${VAR}` and `<password>` are ignored.
+- **CSV formulas:** the applications export could carry formulas into spreadsheets. Formula-like text now gets a leading `'`, removed on import.
+- Already fine: input is capped at 200,000 characters, huge or pathological lines are fast, and `__proto__` keys don't change the app's objects.
+`tests/unit/hostile.test.ts` keeps all of these covered (22 tests).
+
+**Search.** `searchEverything` ranks pages, skills (matched with their area, so "terraform state" finds State management), labs, tools, projects, certifications, applications, companies and questions in memory, best first, a few of each. The palette is a native `<dialog>` with keyboard navigation and recents in local storage. It opens with ⌘K, Ctrl+K, / or the sidebar and phone buttons.
+
+**Workbench.** `detect.ts` recognises a file by name, then content. The paste box hands text to the checker through session storage (not the address bar), and the checker checks it on arrival. Checkers accept dropped files up to 200 KB. Stars and recents are kept in local storage; unknown or corrupt entries are dropped, and blocked storage only means empty lists.
+
+**Also found:** macOS had cleared the desktop build folder in `~/Library/Caches` on 24 Dec, and iCloud had offloaded 354 repository files again. Nothing was lost (everything is in git). The files were downloaded and the build folder recreated. `npm run dev` through `npm --prefix` hung once without output, so the preview starts Next.js directly.
+
+**Verified:** type check; 182 unit and integration tests (new: hostile inputs, file detection); 39 end-to-end tests (new: search, paste-to-check with a token caught, stars and recents, YAML bomb message); manual check in the browser at desktop and phone width, with no console errors.
+
