@@ -2,7 +2,7 @@
 
 Downloads are on the [Releases page](https://github.com/Shubair2003/forgeops/releases). Updating keeps your data.
 
-## 1.0.4 (unreleased)
+## 1.0.4 (25 December 2026)
 
 - **Search everything.** Press ⌘K (Ctrl+K on Windows), or / on any page, to find a page, skill, lab, Workbench tool, project, certification, application, company or interview question. Recent results are remembered.
 - **Check a file in one step.** Paste or drop a file at the top of the Workbench. ForgeOps works out whether it's a Dockerfile, Compose file, Kubernetes manifests, Terraform, a workflow or plain YAML/JSON, and opens the right checker with it already checked. The checkers also accept dropped files.

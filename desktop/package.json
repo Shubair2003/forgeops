@@ -1,7 +1,7 @@
 {
   "name": "forgeops-desktop",
   "productName": "ForgeOps",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "ForgeOps, your DevOps career operating system, in its own window.",
   "author": "Basheer Ahmed Shubair",
   "private": true,
